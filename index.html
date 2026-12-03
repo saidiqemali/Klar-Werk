@@ -1,214 +1,269 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klarwerk – Webseiten mit Terminplanung & IT-Hilfe in Zürich</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0A0B;--bg2:#131316;--ink:#F3F3F1;--muted:#A0A0A8;--line:#2A2A30;--accent:#3D7BFF;--a2:#00E5FF;--a3:#9B6BFF;--on:#fff;color-scheme:dark;
---d:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--b:"Inter","Helvetica Neue",Arial,sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#08090D;--s1:#10121A;--s2:#171A25;--line:rgba(255,255,255,.09);--ink:#F4F5F8;--mu:#9CA3B4;--a:#4F7CFF;--a2:#22D3EE;--ok:#34D399;--warn:#FBBF24;--d:"Sora","Inter",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 45vh at 80% -5%,rgba(79,124,255,.22),transparent 70%),radial-gradient(45vw 40vh at 0% 30%,rgba(34,211,238,.1),transparent 70%)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.4vw,5rem)}h2{font-size:clamp(1.8rem,3.8vw,2.9rem);margin-bottom:.8rem}h3{font-size:1.25rem;margin-bottom:.5rem}
+p{margin:0 0 1rem}.mu{color:var(--mu)}
+.grad{background:linear-gradient(100deg,var(--a2),var(--a) 60%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{width:min(1140px,100% - 2.5rem);margin-inline:auto}.wide{width:min(1500px,100% - 2rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,9,13,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header .wide{display:flex;align-items:center;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
+.logo{font:700 1.35rem var(--d);margin-right:auto}.logo b{color:var(--a2)}
+nav{display:flex;gap:.25rem;overflow-x:auto}
+nav a{padding:.5rem .95rem;border-radius:99px;color:var(--mu);font-size:.92rem;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}nav a.on{background:var(--s2);color:var(--ink)}
+@media(max-width:860px){nav{order:3;width:100%;flex-wrap:wrap}nav a{padding:.35rem .7rem;font-size:.85rem}}
+@media(max-width:520px){.seg{flex-wrap:wrap}.seg button{padding:.5rem .7rem}.kpi strong{font-size:1.05rem}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.45rem;border:1px solid transparent;border-radius:14px;background:var(--a);color:#fff;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 30px -12px var(--a)}
+.btn.o{background:var(--s1);border-color:var(--line);color:var(--ink)}.btn.s{padding:.55rem 1rem;font-size:.86rem;border-radius:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+.page{display:none}.page.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.eye{display:inline-block;padding:.3rem .85rem;border:1px solid var(--line);border-radius:99px;background:var(--s1);color:var(--a2);font-size:.82rem;font-weight:600;margin-bottom:1.1rem}
+.intro{max-width:58ch;color:var(--mu);font-size:1.1rem;margin-bottom:2.2rem}
+.hero{text-align:center;padding:clamp(4rem,10vw,7.5rem) 0 3rem}.hero h1{max-width:15ch;margin:0 auto}.hero .intro{margin:1.4rem auto 0}.hero .btns{justify-content:center}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{display:flex;flex-direction:column;padding:1.7rem;border:1px solid var(--line);border-radius:22px;background:linear-gradient(165deg,var(--s2),var(--s1));transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(79,124,255,.6)}
+.card p:last-child{margin:0}.card .n{color:var(--a2);font:600 .85rem var(--d);margin-bottom:1.4rem}
+.card.hot{border-color:var(--a);box-shadow:0 24px 60px -34px var(--a)}
+.price{font:700 2.8rem var(--d);letter-spacing:-.03em;margin:.4rem 0}.price small{font:500 .9rem "Inter";color:var(--mu);letter-spacing:0}
+ul.ck{list-style:none;margin:.6rem 0 1.4rem;padding:0;color:var(--mu)}ul.ck li{padding:.25rem 0}ul.ck li::before{content:"✓";color:var(--a2);margin-right:.65rem;font-weight:700}
+.card .btn{margin-top:auto}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:2.4rem;border-radius:26px;border:1px solid rgba(79,124,255,.4);background:linear-gradient(120deg,rgba(79,124,255,.22),rgba(34,211,238,.07))}
+.cta h2{margin:0 0 .3rem;font-size:1.8rem}.cta p{margin:0}.cta .btns{margin:0}
+.facts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.facts div{padding:1.3rem 1.5rem;border:1px solid var(--line);border-radius:18px;background:var(--s1)}.facts b{display:block;font:700 1.35rem var(--d)}.facts span{color:var(--mu);font-size:.93rem}
+details{border:1px solid var(--line);border-radius:16px;background:var(--s1);padding:1rem 1.3rem;margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::after{content:"+";color:var(--a2)}details[open] summary::after{content:"–"}details p{margin:.7rem 0 0;color:var(--mu)}
+.two{display:grid;gap:2.5rem}@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:4rem}}
+.fm{display:grid;gap:1rem}label{display:grid;gap:.35rem;font-size:.85rem;font-weight:500;color:var(--mu)}
+input,select,textarea{width:100%;padding:.8rem .95rem;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a2)}select option{background:var(--s1)}
+.dc{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;margin-bottom:.7rem;border:1px solid var(--line);border-radius:16px;background:var(--s1)}.dc:hover{border-color:var(--a2)}.dc span{color:var(--mu);overflow-wrap:anywhere;text-align:right}
+footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--mu);font-size:.88rem}footer .w{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.w{width:min(1160px,100% - 2.5rem);margin-inline:auto}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:2rem;padding:.9rem 0}
-.logo{font:700 1.7rem var(--d);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-right:auto}
-.logo b{color:var(--accent)}
-nav{display:flex;gap:1.8rem}nav a{font:600 .85rem var(--b);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
-@media(max-width:760px){nav{display:none}}
-.btn{display:inline-block;padding:1rem 1.7rem;background:var(--accent);color:var(--on);border:2px solid var(--accent);font:700 .85rem var(--b);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
-.btn:hover{filter:brightness(1.15)}.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.s{padding:.65rem 1.2rem}
-.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-h1,h2,h3{font-family:var(--d);font-weight:700;text-transform:uppercase;margin:0;line-height:.95}
-h1{font-size:clamp(3.4rem,12.5vw,9.5rem);letter-spacing:-.005em;max-width:12ch}
-h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1rem}
-h3{font-size:1.9rem;letter-spacing:.01em;margin-bottom:.5rem}
-.kick{display:flex;align-items:center;gap:.8rem;font:600 .8rem var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
-.kick::before{content:"";width:2.2rem;height:2px;background:var(--accent)}
-p{margin:0 0 1rem}.mu{color:var(--muted)}.intro{max-width:56ch;color:var(--muted);margin-bottom:2.4rem;font-size:1.15rem}
-.hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;padding:6rem 0 4rem;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 75% at 85% 15%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 70%),repeating-linear-gradient(115deg,transparent 0 54px,color-mix(in srgb,var(--ink) 6%,transparent) 54px 55px)}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:-1;background:linear-gradient(to top,var(--bg),transparent)}
-.lead{font-size:1.3rem;max-width:36ch;color:var(--muted);margin:1.6rem 0 0}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-block:1px solid var(--line)}
-.strip div{padding:1.6rem 1.4rem;border-right:1px solid var(--line)}.strip div:last-child{border:0}
-.strip b{display:block;font:700 2rem var(--d);text-transform:uppercase;letter-spacing:.03em}.strip span{color:var(--muted);font-size:.95rem}
-section{padding:clamp(4rem,9vw,7.5rem) 0}.alt{background:var(--bg2)}
-.tiles{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-.tile{position:relative;min-height:290px;padding:1.8rem;background:linear-gradient(160deg,var(--bg2),color-mix(in srgb,var(--accent) 9%,var(--bg2)));display:flex;flex-direction:column;transition:background .3s}
-.tile:hover{background:linear-gradient(160deg,var(--bg2),color-mix(in srgb,var(--accent) 22%,var(--bg2)))}
-.alt .tile{background:linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--accent) 9%,var(--bg)))}
-.tile .n{font:600 .85rem var(--b);letter-spacing:.2em;color:var(--accent);margin-bottom:auto;padding-bottom:2rem}
-.tile p{margin:0;color:var(--muted)}
-.price{font:700 3.2rem/1 var(--d);margin:.8rem 0 0}.price small{font:500 .95rem var(--b);color:var(--muted);letter-spacing:.04em}
-.tile ul{margin:1rem 0 0;padding:0;list-style:none;color:var(--muted);font-size:.98rem}.tile li{padding:.25rem 0 .25rem 1.3rem;position:relative}
-.tile li::before{content:"";position:absolute;left:0;top:.85rem;width:.6rem;height:2px;background:var(--accent)}
-.hot{outline:2px solid var(--accent);outline-offset:-2px}
-.list{list-style:none;margin:3rem 0 0;padding:0;display:grid;gap:0 3rem;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.list li{padding:1rem 0;border-bottom:1px solid var(--line);font:700 1.35rem var(--d);text-transform:uppercase;letter-spacing:.03em}
-.list small{display:block;font:400 .95rem var(--b);text-transform:none;letter-spacing:0;color:var(--muted)}
-.box{margin-top:2rem;padding:1.3rem 1.6rem;border-left:4px solid var(--accent);background:var(--bg2)}.alt .box{background:var(--bg)}.box p{margin:0}
-details{border-bottom:1px solid var(--line);padding:1.2rem 0}details:first-of-type{border-top:1px solid var(--line)}
-summary{font:700 1.5rem var(--d);text-transform:uppercase;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-summary::after{content:"+";color:var(--accent);font-size:1.8rem;line-height:1}details[open] summary::after{content:"–"}
-details p{margin:.8rem 0 0;color:var(--muted);max-width:60ch}
-.two{display:grid;gap:3.5rem}@media(min-width:900px){.two{grid-template-columns:1fr 1fr;gap:5rem}}
-.fm{display:grid;gap:1.1rem}.r2{display:grid;gap:1.1rem}@media(min-width:560px){.r2{grid-template-columns:1fr 1fr}}
-label{display:grid;gap:.4rem;font:600 .78rem var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-input,select,textarea{font:400 1.05rem var(--b);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:0;padding:.95rem 1rem;width:100%}
-.alt input,.alt select,.alt textarea{background:var(--bg)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
-.dc{display:flex;justify-content:space-between;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--line);text-decoration:none}
-.dc:first-of-type{border-top:1px solid var(--line)}.dc b{font:700 1.5rem var(--d);text-transform:uppercase}.dc span{color:var(--muted);overflow-wrap:anywhere;text-align:right}.dc:hover b{color:var(--accent)}
-footer{padding:2.2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Demo ---------- */
+#demo{--c:#4F7CFF}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;padding:2.2rem 0 1.4rem}
+.dhead h1{font-size:clamp(2rem,4.2vw,3.2rem)}.dhead p{margin:.5rem 0 0}
+.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:20px;background:var(--s1);margin-bottom:1rem}
+.tools label{flex:1 1 210px;max-width:300px}.tools input{background:var(--s2);padding:.6rem .85rem}
+.sw{display:flex;gap:.5rem;padding:.35rem 0}.sw button{width:32px;height:32px;border-radius:50%;border:3px solid transparent;background:var(--k)}.sw button.on{border-color:#fff}
+.seg{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:14px;background:var(--s2);border:1px solid var(--line);max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;color:var(--mu);padding:.55rem 1rem;border-radius:10px;font-weight:600;font-size:.88rem;white-space:nowrap}.seg button.on{background:var(--c);color:#fff}
+.tl{font-size:.85rem;font-weight:500;color:var(--mu);display:grid;gap:.35rem;max-width:100%}
+.stage{display:grid;gap:1rem;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch;padding-bottom:1rem}
+@media(max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}}
+.who{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;font-weight:600}.who i{font-style:normal;font-size:.75rem;padding:.15rem .6rem;border-radius:99px;background:var(--s2);color:var(--mu)}
+.col{display:flex;flex-direction:column}
+.win{flex:1;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -45px var(--c)}
+.cust{background:#F6F7FB;color:#161A26;color-scheme:light;min-height:690px;display:flex;flex-direction:column;width:100%;margin-inline:auto;transition:max-width .4s}
+.cust.phone{max-width:390px;border-radius:40px;border:9px solid #262B3A}
+.bar{display:flex;align-items:center;gap:.4rem;padding:.75rem 1rem;background:#E9EBF2}.bar i{width:11px;height:11px;border-radius:50%;background:#C5C9D6}
+.bar span{margin-left:.6rem;flex:1;background:#fff;border-radius:8px;padding:.25rem .8rem;font-size:.8rem;color:#6A7183;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.site{display:flex;align-items:center;gap:.7rem;padding:1.1rem 1.6rem;background:#fff;border-bottom:1px solid #E5E7EF;font:700 1.15rem var(--d)}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.body{padding:1.6rem;flex:1}.body h3{font-size:1.5rem}.sub{color:#6A7183;margin-bottom:1.2rem}
+.steps{display:flex;gap:.4rem;margin-bottom:1.5rem}.steps span{flex:1;height:6px;border-radius:9px;background:#DFE2EC;transition:background .3s}.steps span.on{background:var(--c)}
+.lbl{display:block;font-size:.8rem;font-weight:600;color:#6A7183;margin:1.1rem 0 .5rem}
+.opts{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.days{display:grid;gap:.45rem;grid-template-columns:repeat(5,1fr)}
+.times{display:flex;gap:.5rem;flex-wrap:wrap}
+.o{border:1.5px solid #E0E3ED;background:#fff;color:#161A26;border-radius:14px;padding:.75rem .8rem;text-align:left;transition:border-color .2s,transform .2s}
+.o:hover:not(:disabled){border-color:var(--c);transform:translateY(-2px)}.o b{display:block;font-size:.95rem}.o small{color:#6A7183}
+.o.on{background:var(--c);border-color:var(--c);color:#fff}.o.on small{color:#fff}.o:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days .o{text-align:center;padding:.6rem .2rem}.times .o{min-width:82px;text-align:center;font-weight:600}
+.cust input{background:#fff;color:#161A26;border:1.5px solid #E0E3ED}.cust input:focus{border-color:var(--c)}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1.5px dashed #CDD2E0}
+.cb{background:var(--c)}.cb:hover:not(:disabled){box-shadow:0 14px 30px -12px var(--c)}
+.lite{background:#fff;color:#161A26;border:1.5px solid #E0E3ED}
+.done{text-align:center;padding:3rem 0}.done .tick{width:90px;height:90px;border-radius:50%;margin:0 auto 1.3rem;display:grid;place-items:center;background:var(--c);color:#fff;font-size:2.6rem;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.9rem 1.1rem;margin-bottom:.6rem;border-radius:14px;background:#fff;border:1px solid #E5E7EF}.row small{display:block;color:#6A7183}
+.tag{font-size:.75rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;background:#FEF3C7;color:#92400E}.tag.g{background:#D1FAE5;color:#065F46}
+.mail{margin-top:1.2rem;padding:1.2rem;border-radius:16px;background:#fff;border:1px solid #E5E7EF;font-size:.92rem;animation:in .4s both}.mail small{display:block;color:#6A7183;border-bottom:1px solid #E5E7EF;padding-bottom:.6rem;margin-bottom:.8rem}
 
-:root{--a2:#00E5FF;--a3:#9B6BFF}
-@keyframes up{from{opacity:0;transform:translateY(44px)}}
-@keyframes gs{to{background-position:100% 0}}
-@keyframes fl{to{transform:translate(9vw,7vh) scale(1.18)}}
-@keyframes sh{60%,100%{transform:translateX(130%)}}
-@keyframes beam{0%{left:-45%;opacity:0}15%{opacity:1}55%{left:115%;opacity:0}100%{left:115%;opacity:0}}
-@keyframes mq{to{transform:translateX(-50%)}}
-.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aur i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(100px);opacity:.38;animation:fl 20s ease-in-out infinite alternate}
-.aur i:nth-child(1){background:var(--accent);top:-22vmax;left:-14vmax}.aur i:nth-child(2){background:var(--a2);right:-24vmax;top:28vh;animation-delay:-7s;opacity:.28}.aur i:nth-child(3){background:var(--a3);bottom:-28vmax;left:18vw;animation-delay:-13s}
-#pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:40;background:linear-gradient(90deg,var(--a2),var(--accent),var(--a3));transform:scaleX(0);transform-origin:left}
-.logo b{background:linear-gradient(90deg,var(--a2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero{--hx:70%;--hy:25%}.hero::before{display:none}
-.spot{position:absolute;inset:0;z-index:-2;background:radial-gradient(520px circle at var(--hx) var(--hy),color-mix(in srgb,var(--a2) 24%,transparent),transparent 70%)}
-.beam{position:absolute;z-index:-1;top:34%;left:-45%;width:55%;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 60px 16px color-mix(in srgb,var(--a2) 60%,transparent);transform:rotate(-11deg);animation:beam 6s ease-in-out infinite}
-.hero .w>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero .kick{animation-delay:0s}.hero .lead{animation-delay:.3s}.hero .btns{animation-delay:.45s}
-.hero h1{padding-bottom:.1em;background:linear-gradient(100deg,#fff 18%,var(--a2) 42%,var(--accent) 62%,var(--a3) 85%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 7s ease-in-out infinite alternate,up .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:0s,.12s}
-.lead{color:#C9C9D2}
-.btn{background:linear-gradient(110deg,var(--accent),var(--a3));border:2px solid transparent;border-radius:999px;position:relative;overflow:hidden;box-shadow:0 12px 34px -12px var(--accent);transition:transform .25s,box-shadow .25s}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);animation:sh 3.6s infinite}
-.btn:hover{transform:translateY(-3px) scale(1.03);filter:none;box-shadow:0 18px 44px -10px var(--accent)}
-.btn.o{background:transparent;border:2px solid rgba(255,255,255,.55);box-shadow:none;color:#fff}.btn.o::after{display:none}.btn.o:hover{border-color:var(--a2);color:var(--a2)}
-.mq{overflow:hidden;background:linear-gradient(90deg,var(--accent),var(--a3),var(--a2));color:#fff;transform:skewY(-1.5deg);margin:1.5rem 0;box-shadow:0 20px 60px -20px var(--accent)}
-.mq div{display:flex;gap:2.2rem;width:max-content;padding:.8rem 0;font:700 1.6rem var(--d);text-transform:uppercase;letter-spacing:.08em;animation:mq 32s linear infinite}
-.mq span::after{content:"✦";margin-left:2.2rem;opacity:.7}
-.strip{border:0;gap:1rem;margin-top:1rem}.strip div{border:1px solid rgba(255,255,255,.1);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.strip b{background:linear-gradient(90deg,var(--a2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:2.4rem}
-.alt{background:color-mix(in srgb,var(--bg2) 60%,transparent)}
-.kick::before{background:linear-gradient(90deg,var(--a2),var(--accent));height:3px;width:3rem}.kick{color:var(--a2)}
-.tiles{gap:1.1rem;background:none;border:0}
-.tile,.alt .tile{border:1px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-.tile:hover,.alt .tile:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 26px 60px -24px var(--accent);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
-.tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%)}.tile:hover::after{opacity:1}
-.hot,.hot:hover{outline:0;border-color:var(--a2)!important;box-shadow:0 0 0 1px var(--a2),0 24px 70px -26px var(--a2)}
-.tile .n{color:var(--a2)}
-.price{background:linear-gradient(90deg,var(--a2),var(--accent),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.05em}.price small{-webkit-text-fill-color:var(--muted)}
-.list li{transition:padding .3s,color .3s}.list li:hover{padding-left:1rem;color:var(--a2);border-color:var(--accent)}
-.box,.alt .box{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,transparent),transparent);border-left:4px solid var(--a2);border-radius:0 16px 16px 0}
-summary:hover{color:var(--a2)}
-input,select,textarea,.alt input,.alt select,.alt textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;transition:border-color .25s,box-shadow .25s}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a2);box-shadow:0 0 0 4px color-mix(in srgb,var(--a2) 25%,transparent)}
-select option{background:#14141a;color:#fff}.req{color:var(--accent);font-weight:700}
-.dc{transition:padding .3s}.dc:hover{padding-left:.8rem}.dc:hover b{color:var(--a2)}
-.js .rv:not(.in){opacity:0;transform:translateY(46px) scale(.97)}
-.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.js .rv:not(.in){opacity:1;transform:none}.hero h1{color:#fff;-webkit-text-fill-color:#fff}}
-
-.topbar{background:linear-gradient(90deg,var(--accent),var(--a3));color:#fff;font:600 .8rem var(--b);letter-spacing:.06em}
-.topbar .w{display:flex;justify-content:space-between;gap:.4rem 1.5rem;flex-wrap:wrap;padding:.5rem 0}.topbar a{text-decoration:none}.topbar a:hover{text-decoration:underline}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:t}
-.tl li{position:relative;padding-top:3.6rem;counter-increment:t}
-.tl li::before{content:"0" counter(t);position:absolute;top:0;left:0;font:700 2.8rem/1 var(--d);background:linear-gradient(90deg,var(--a2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tl li::after{content:"";position:absolute;top:1.4rem;left:3.6rem;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
-.tl b{display:block;font:700 1.7rem var(--d);text-transform:uppercase;margin-bottom:.3rem}.tl small{display:block;color:var(--a2);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;margin-bottom:.5rem}.tl p{color:var(--muted);margin:0}
-.facts{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:2.2rem}
-.facts div{border-top:2px solid var(--accent);padding-top:.9rem}.facts b{display:block;font:700 1.4rem var(--d);text-transform:uppercase}.facts span{color:var(--muted);font-size:.95rem}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
-.chips button{font:600 .8rem var(--b);letter-spacing:.12em;text-transform:uppercase;padding:.65rem 1.15rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
-.chips button:hover:not(:disabled){border-color:var(--a2);transform:translateY(-2px)}
-.chips button.on{background:linear-gradient(110deg,var(--accent),var(--a3));border-color:transparent;color:#fff}
-.chips button:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
-.demo{border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.demo .bar{display:flex;gap:.45rem;align-items:center;padding:.8rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.1);color:var(--muted);font-size:.85rem}
-.demo .bar i{width:.7rem;height:.7rem;border-radius:50%;background:rgba(255,255,255,.25)}.demo .bar span{margin-left:.6rem}
-.demo .bd{padding:1.6rem}.demo .bd>b{font:600 .78rem var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.res{min-height:3.2rem;color:var(--a2);font-weight:600;margin:0 0 1rem}
-.btn:disabled{opacity:.35;cursor:not-allowed}.btn:disabled::after{display:none}
-a.tile{text-decoration:none;color:inherit}.tile .go{margin-top:auto;padding-top:1.4rem;font:700 .85rem var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--a2)}
+.own{background:linear-gradient(170deg,var(--s2),var(--s1));padding:1.3rem;min-width:0}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font:600 1.1rem var(--d)}
+.live{font:600 .78rem "Inter";color:var(--ok);animation:blk 1.8s infinite}@keyframes blk{50%{opacity:.4}}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.kpi div{padding:.85rem;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.kpi small{display:block;color:var(--mu);font-size:.76rem}.kpi strong{font:700 clamp(1.15rem,2vw,1.6rem) var(--d)}
+.sec{margin:1.3rem 0 .6rem;font-size:.8rem;font-weight:600;color:var(--mu)}
+.cal{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));gap:4px;font-size:.74rem}
+.cal>span{color:var(--mu);display:flex;align-items:center;justify-content:center}
+.cal>div{height:46px;border-radius:9px;background:rgba(255,255,255,.035);padding:.25rem .35rem;overflow:hidden;line-height:1.25}
+.cal>div.b{background:color-mix(in srgb,var(--c) 28%,transparent);border-left:3px solid var(--c)}.cal>div.b b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal>div.b small{color:var(--mu);display:block;white-space:nowrap;overflow:hidden}
+.cal>div.new{animation:flash 1.6s ease 2}@keyframes flash{50%{background:var(--c);transform:scale(1.07)}}
+#feed{list-style:none;margin:0;padding:0}#feed li{display:flex;gap:.7rem;padding:.65rem 0;border-top:1px solid var(--line);font-size:.9rem;animation:in .5s both}#feed li small{margin-left:auto;color:var(--mu);white-space:nowrap}
+#toast{position:fixed;right:1rem;bottom:1rem;z-index:50;max-width:min(360px,100% - 2rem);padding:1rem 1.2rem;border-radius:16px;background:#fff;color:#161A26;box-shadow:0 20px 50px -10px #000;font-size:.92rem;opacity:0;transform:translateY(30px);pointer-events:none;transition:.35s}#toast.on{opacity:1;transform:none}
+@media(max-width:520px){.body{padding:1.1rem}.site{padding:.9rem 1.1rem}.cal{grid-template-columns:36px repeat(5,minmax(0,1fr));font-size:.66rem}}
+.cust.phone .body{padding:1.1rem}.cust.phone .opts{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="topbar"><div class="w"><span>Persönlich aus Zürich · Beratung kostenlos</span><span><a href="https://wa.me/41766027703" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+41766027703">076 602 77 03</a> · <a href="mailto:saidiqemali1@gmail.com">saidiqemali1@gmail.com</a></span></div></div><header><div class="w"><a class="logo" href="#top">Klar<b>werk</b></a><nav><a href="#webseiten">Webseiten</a><a href="#funktionen">Funktionen</a><a href="#it-hilfe">IT-Hilfe</a><a href="#ueber-mich">Über mich</a></nav><a class="btn s" href="#kontakt">Kontakt</a></div></header>
-<div class="aur"><i></i><i></i><i></i></div><div id="pb"></div><main id="top">
-<div class="hero"><i class="spot"></i><i class="beam"></i><div class="w"><div class="kick">Zürich</div><h1>Webseiten, die für Sie arbeiten.</h1>
-<p class="lead">Mit Terminplanung, Kunden-Login und Zahlungserinnerungen. Einfach erklärt und zum Festpreis.</p>
-<div class="btns"><a class="btn" href="#kontakt">Kostenlos anfragen</a><a class="btn o" href="tel:+41766027703">076 602 77 03</a></div></div></div>
-<div class="mq" aria-hidden="true"><div><span>Webseiten</span><span>Terminplanung</span><span>Kunden-Login</span><span>QR-Rechnung</span><span>Zahlungserinnerungen</span><span>IT-Hilfe</span><span>Webseiten</span><span>Terminplanung</span><span>Kunden-Login</span><span>QR-Rechnung</span><span>Zahlungserinnerungen</span><span>IT-Hilfe</span></div></div>
-<div class="strip w"><div><b>Ab 500 CHF</b><span>Webseite zum Festpreis</span></div><div><b>Gratis</b><span>Beratung und Ideen</span></div><div><b>60 CHF/Std</b><span>IT-Hilfe ohne Vertrag</span></div></div>
+<header><div class="wide"><a class="logo" href="#start">Klar<b>werk</b></a>
+<nav id="nav"><a href="#start">Start</a><a href="#demo">Live-Demo</a><a href="#leistungen">Webseiten &amp; Preise</a><a href="#it-hilfe">IT-Hilfe</a><a href="#ueber-mich">Über mich</a></nav>
+<a class="btn s" href="#kontakt">Kontakt</a></div></header>
+<main>
 
-<section id="alltag"><div class="w"><div class="kick">Kennen Sie das?</div><h2>Was Ihnen im Alltag Zeit kostet.</h2>
-<p class="intro">Viele kleine Dinge lassen sich automatisch erledigen. Genau dafür baue ich Webseiten, die mitarbeiten.</p><div class="tiles"><div class="tile"><span class="n">01</span><h3>Die Webseite wirkt veraltet.</h3><p>Langsam, unübersichtlich, am Handy kaum lesbar. Neue Kunden ziehen daraus falsche Schlüsse über Ihre Arbeit.</p></div><div class="tile"><span class="n">02</span><h3>Für jeden Termin ein Anruf.</h3><p>Das Hin und Her am Telefon kostet Zeit, die Ihnen für die eigentliche Arbeit fehlt.</p></div><div class="tile"><span class="n">03</span><h3>Rechnungen bleiben offen.</h3><p>Zahlungserinnerungen von Hand zu schreiben ist mühsam, und man vergisst es schnell.</p></div></div></div></section>
-<section id="webseiten"><div class="w"><div class="kick">Webseiten</div><h2>Ihre Firma im Internet.</h2>
-<p class="intro">Eine Webseite zeigt Ihre Firma rund um die Uhr. Sie sieht auf Handy und Computer gut aus. Den Preis kennen Sie vorher.</p>
-<div class="tiles">
-<div class="tile"><span class="n">01</span><h3>Start</h3><p>Für Selbstständige.</p><div class="price">500<small> CHF</small></div><ul><li>Bis 3 Seiten</li><li>Ihr Logo und Ihre Farben</li><li>Kontaktformular</li><li>Impressum und Datenschutz</li></ul></div>
-<div class="tile hot"><span class="n">02 · BELIEBT</span><h3>Business</h3><p>Für kleine Firmen.</p><div class="price">990<small> CHF</small></div><ul><li>Alles aus Start</li><li>Bis 6 Seiten</li><li>Bildergalerie</li><li>Eintrag bei Google</li><li>1 Monat Betreuung</li></ul></div>
-<div class="tile"><span class="n">03</span><h3>Plus</h3><p>Für Firmen, die mehr wollen.</p><div class="price">1’690<small> CHF</small></div><ul><li>Alles aus Business</li><li>Bis 12 Seiten</li><li>Eigenes Design</li><li>Mehrere Sprachen</li><li>3 Monate Betreuung</li></ul></div>
-</div><p class="mu" style="margin-top:1.4rem">Danach auf Wunsch: Webseiten-Pflege für 29 CHF pro Monat (kleine Änderungen, Updates, Sicherung).</p></div></section>
+<div class="page" id="start">
+<div class="w hero"><span class="eye">Persönlich aus Zürich · Beratung kostenlos</span><h1>Webseiten, die <span class="grad">für Sie arbeiten.</span></h1>
+<p class="intro">Mit Terminplanung, Kunden-Login und Zahlungserinnerungen. Einfach erklärt und zum Festpreis.</p>
+<div class="btns"><a class="btn" href="#demo">▶ Live-Demo ausprobieren</a><a class="btn o" href="#kontakt">Kostenlos anfragen</a></div></div>
+<div class="w"><div class="facts"><div><b>Ab 500 CHF</b><span>Webseite zum Festpreis</span></div><div><b>Gratis</b><span>Beratung und Ideen</span></div><div><b>60 CHF/Std</b><span>IT-Hilfe ohne Vertrag</span></div></div></div>
+<section><div class="w"><span class="eye">Kennen Sie das?</span><h2>Was Ihnen im Alltag Zeit kostet.</h2><p class="intro">Viele kleine Dinge lassen sich automatisch erledigen.</p>
+<div class="grid"><div class="card"><span class="n">01</span><h3>Die Webseite wirkt veraltet.</h3><p class="mu">Langsam, unübersichtlich, am Handy kaum lesbar. Neue Kunden ziehen daraus falsche Schlüsse über Ihre Arbeit.</p></div>
+<div class="card"><span class="n">02</span><h3>Für jeden Termin ein Anruf.</h3><p class="mu">Das Hin und Her am Telefon kostet Zeit, die Ihnen für die eigentliche Arbeit fehlt.</p></div>
+<div class="card"><span class="n">03</span><h3>Rechnungen bleiben offen.</h3><p class="mu">Zahlungserinnerungen von Hand zu schreiben ist mühsam, und man vergisst es schnell.</p></div></div>
+<div class="cta" style="margin-top:2.5rem"><div><h2>Sehen Sie, wie es funktioniert.</h2><p class="mu">Buchen Sie selbst einen Termin und schauen Sie, was bei Ihnen ankommt.</p></div><div class="btns"><a class="btn" href="#demo">Zur Live-Demo →</a></div></div></div></section>
+</div>
 
-<section class="alt" id="funktionen"><div class="w"><div class="kick">Funktionen</div><h2>Mehr als nur eine Webseite.</h2>
-<p class="intro">Ihre Kunden erledigen vieles selbst. Das spart Ihnen Anrufe und Zeit. Sie wählen, was Sie brauchen.</p>
-<div class="tiles">
-<div class="tile"><span class="n">01</span><h3>Terminplanung</h3><p>Kunden wählen online einen freien Termin. Sie sehen alles in einem Kalender.</p></div>
-<div class="tile"><span class="n">02</span><h3>Kunden-Login</h3><p>Kunden legen ein Konto an und sehen ihre Termine und Angaben.</p></div>
-<div class="tile"><span class="n">03</span><h3>Zahlungserinnerungen</h3><p>Sie sehen offene Rechnungen und erinnern Kunden mit einem Klick.</p></div>
-<div class="tile"><span class="n">04</span><h3>QR-Rechnung</h3><p>Rechnungen im Schweizer Standard, bezahlbar mit der Banking-App.</p></div>
-<div class="tile"><span class="n">05</span><h3>Termin-Erinnerungen</h3><p>Kunden werden automatisch erinnert. So wird weniger vergessen.</p></div>
-<div class="tile"><span class="n">06</span><h3>Kontakt und WhatsApp</h3><p>Kunden schreiben Ihnen direkt, per Formular oder WhatsApp.</p></div>
-</div><div class="box"><p><strong>Was kostet das?</strong> Das hängt davon ab, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.</p></div></div></section>
+<div class="page" id="demo"><div class="wide">
+<div class="dhead"><div><span class="eye">Live-Demo mit Beispieldaten</span><h1>Probieren Sie es <span class="grad">selbst aus.</span></h1><p class="mu">Links bedient Ihr Kunde die Webseite. Ihre Ansicht zeigt sofort, was ankommt.</p></div>
+<button class="btn o s" id="reset" type="button">↺ Demo zurücksetzen</button></div>
+<div class="tools">
+<label>Ihr Firmenname<input id="firm" maxlength="28" placeholder="Muster AG" autocomplete="off"></label>
+<div class="tl">Ihre Farbe<div class="sw" id="sw"></div></div>
+<div class="tl">Funktion<div class="seg" id="tabs"></div></div>
+<div class="tl">Ansicht<div class="seg" id="dev"></div></div></div>
+<div class="stage">
+<div class="col"><p class="who">Das sieht Ihr Kunde <i>Webseite</i></p>
+<div class="win cust" id="win"><div class="bar"><i></i><i></i><i></i><span id="url"></span></div>
+<div class="site"><span class="mark" id="mark">M</span><span id="fname">Muster AG</span></div><div class="body" id="app"></div></div></div>
+<div class="col"><p class="who">Das sehen Sie <i>Verwaltung</i></p>
+<div class="win own"><div class="dh"><span>Ihre Übersicht</span><span class="live">● Live</span></div>
+<div class="kpi"><div><small>Termine diese Woche</small><strong id="k1"></strong></div><div><small>Offene Rechnungen</small><strong id="k2"></strong></div><div><small>Erinnert</small><strong id="k3"></strong></div></div>
+<p class="sec">Wochenkalender</p><div class="cal" id="cal"></div>
+<p class="sec">Aktivität</p><ul id="feed"></ul></div></div></div>
+<div class="cta" style="margin:1.5rem 0 3rem"><div><h2>Gefällt Ihnen das?</h2><p class="mu">Sie wählen, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.</p></div><div class="btns"><a class="btn" href="#kontakt">Kostenlos anfragen</a></div></div>
+</div></div>
 
-<section class="alt" id="demo"><div class="w"><div class="kick">Live-Demo</div><h2>So buchen Ihre Kunden.</h2>
-<p class="intro">Probieren Sie es aus: Tag wählen, Uhrzeit wählen, bestätigen. Durchgestrichene Zeiten sind schon belegt.</p>
-<div class="two"><div class="demo"><div class="bar"><i></i><i></i><i></i><span>ihre-firma.ch/termin</span></div><div class="bd">
-<b>Tag</b><div class="chips" id="dy"></div><b>Uhrzeit</b><div class="chips" id="sl"></div><p class="res" id="rs"></p><button class="btn" id="bk" type="button" disabled>Termin bestätigen</button></div></div>
-<div><h3 style="font-size:2.2rem;margin-bottom:.4rem">Weniger Telefon. Mehr Zeit.</h3><div class="facts"><div><b>Weniger Anrufe</b><span>Kunden sehen freie Zeiten und buchen selbst.</span></div><div><b>Weniger Vergessenes</b><span>Erinnerungen gehen automatisch an Ihre Kunden.</span></div><div><b>Immer aktuell</b><span>Sie sehen alle Termine in einem Kalender.</span></div></div></div></div></div></section>
-<section id="it-hilfe"><div class="w two"><div><div class="kick">IT-Hilfe</div><h2>Wenn etwas nicht geht.</h2>
-<p class="intro" style="margin:0">Computer langsam, E-Mail kaputt, Drucker streikt? Ich finde den Fehler und erkläre Ihnen danach in einfachen Worten, was los war.</p></div>
-<div class="tiles" style="grid-template-columns:1fr"><div class="tile"><h3>Einzelhilfe</h3><div class="price">60<small> CHF pro Stunde</small></div><ul><li>Computer, Handy, E-Mail, Drucker, WLAN</li><li>Per Telefon, Fernzugriff oder bei Ihnen</li><li>Neue Geräte einrichten</li><li>Ohne Vertrag, Sie zahlen nur den Aufwand</li><li>Erste Einschätzung am Telefon gratis</li></ul></div></div></div></section>
+<div class="page" id="leistungen">
+<section><div class="w"><span class="eye">Webseiten &amp; Preise</span><h2>Ihre Firma im Internet.</h2><p class="intro">Sie sieht auf Handy und Computer gut aus. Den Preis kennen Sie vorher.</p>
+<div class="grid">
+<div class="card"><h3>Start</h3><p class="mu">Für Selbstständige.</p><div class="price">500<small> CHF</small></div><ul class="ck"><li>Bis 3 Seiten</li><li>Ihr Logo und Ihre Farben</li><li>Kontaktformular</li><li>Impressum und Datenschutz</li></ul><a class="btn o" href="#kontakt">Anfragen</a></div>
+<div class="card hot"><h3>Business · beliebt</h3><p class="mu">Für kleine Firmen.</p><div class="price">990<small> CHF</small></div><ul class="ck"><li>Alles aus Start</li><li>Bis 6 Seiten</li><li>Bildergalerie</li><li>Eintrag bei Google</li><li>1 Monat Betreuung</li></ul><a class="btn" href="#kontakt">Anfragen</a></div>
+<div class="card"><h3>Plus</h3><p class="mu">Für Firmen, die mehr wollen.</p><div class="price">1’690<small> CHF</small></div><ul class="ck"><li>Alles aus Business</li><li>Bis 12 Seiten</li><li>Eigenes Design</li><li>Mehrere Sprachen</li><li>3 Monate Betreuung</li></ul><a class="btn o" href="#kontakt">Anfragen</a></div></div>
+<p class="mu" style="margin-top:1.2rem">Danach auf Wunsch: Webseiten-Pflege für 29 CHF pro Monat (kleine Änderungen, Updates, Sicherung).</p></div></section>
+<section style="padding-top:0"><div class="w"><h2>Mehr als nur eine Webseite.</h2><p class="intro">Ihre Kunden erledigen vieles selbst. Sie wählen, was Sie brauchen.</p>
+<div class="grid"><div class="card"><h3>📅 Terminplanung</h3><p class="mu">Kunden wählen online einen freien Termin. Sie sehen alles in einem Kalender.</p></div><div class="card"><h3>🔐 Kunden-Login</h3><p class="mu">Kunden legen ein Konto an und sehen ihre Termine und Angaben.</p></div><div class="card"><h3>🔔 Zahlungserinnerungen</h3><p class="mu">Sie sehen offene Rechnungen und erinnern Kunden mit einem Klick.</p></div><div class="card"><h3>🧾 QR-Rechnung</h3><p class="mu">Rechnungen im Schweizer Standard, bezahlbar mit der Banking-App.</p></div><div class="card"><h3>⏰ Termin-Erinnerungen</h3><p class="mu">Kunden werden automatisch erinnert. So wird weniger vergessen.</p></div><div class="card"><h3>💬 Kontakt und WhatsApp</h3><p class="mu">Kunden schreiben Ihnen direkt, per Formular oder WhatsApp.</p></div></div>
+<p class="mu" style="margin-top:1.2rem"><strong>Was kostet das?</strong> Das hängt davon ab, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.</p></div></section>
+<section style="padding-top:0"><div class="w"><span class="eye">So läuft es ab</span><h2>In vier Schritten online.</h2>
+<div class="grid" style="margin-top:1.5rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><div class="card"><span class="n">01 · Gratis</span><h3>Gespräch</h3><p class="mu">Kurz am Telefon oder bei Ihnen vor Ort. Wir klären, was Sie brauchen.</p></div><div class="card"><span class="n">02 · Gratis</span><h3>Ideen</h3><p class="mu">Ich zeige Ihnen meine Vorschläge, bevor Sie sich entscheiden.</p></div><div class="card"><span class="n">03 · Festpreis</span><h3>Umsetzung</h3><p class="mu">Sie bekommen ein verbindliches Angebot. Bei grösseren Projekten gerne in zwei Raten.</p></div><div class="card"><span class="n">04 · Fertig</span><h3>Online</h3><p class="mu">Ihre Webseite geht online. Sie erhalten alle Zugänge und eine kurze Anleitung.</p></div></div></div></section>
+</div>
 
-<section id="ablauf"><div class="w"><div class="kick">So läuft es ab</div><h2>Von der ersten Nachricht zur fertigen Webseite.</h2>
-<p class="intro">Vier klare Schritte. Sie wissen immer, wo wir stehen, und entscheiden erst, wenn Sie alles gesehen haben.</p><ol class="tl"><li><small>Gratis</small><b>Gespräch</b><p>Kurz am Telefon oder bei Ihnen vor Ort. Wir klären, was Sie brauchen.</p></li><li><small>Gratis</small><b>Ideen</b><p>Ich zeige Ihnen meine Vorschläge, bevor Sie sich entscheiden.</p></li><li><small>Festpreis</small><b>Umsetzung</b><p>Sie bekommen ein verbindliches Angebot. Bei grösseren Projekten gerne in zwei Raten.</p></li><li><small>Fertig</small><b>Online</b><p>Ihre Webseite geht online. Sie erhalten alle Zugänge und eine kurze Anleitung.</p></li></ol>
-<div class="btns"><a class="btn" href="#kontakt">Mit Schritt 1 starten</a></div></div></section>
-<section class="alt" id="versprechen"><div class="w"><div class="kick">Mein Versprechen</div><h2>Sie entscheiden zuletzt.</h2><div class="tiles"><div class="tile"><span class="n">01</span><h3>Gespräch und Ideen gratis</h3><p>Sie sehen, was ich vorschlage, bevor Sie etwas bezahlen.</p></div><div class="tile"><span class="n">02</span><h3>Festpreis vorab</h3><p>Keine Überraschungen. Der Preis ändert sich nur, wenn Sie den Umfang ändern.</p></div><div class="tile"><span class="n">03</span><h3>Alles gehört Ihnen</h3><p>Zugänge und Inhalte gehören Ihnen. Jede andere Fachperson kann jederzeit übernehmen.</p></div></div><div class="facts"><div><b>Festpreis</b><span>Klar vor dem Start</span></div><div><b>Persönlich</b><span>Sie sprechen direkt mit mir</span></div><div><b>Kein Abo</b><span>Pflege nur, wenn Sie wollen</span></div><div><b>Auch danach da</b><span>Fragen? Schreiben Sie mir</span></div></div></div></section>
-<section class="alt" id="ueber-mich"><div class="w two"><div><div class="kick">Über mich</div><h2>Ich bin Saidi.</h2>
-<p class="intro" style="margin:0">Ich bin 21 und gelernter Applikationsentwickler. Danach habe ich als System Engineer Firmen-Systeme betreut. Heute baue ich Webseiten und löse IT-Probleme. Ich erkläre alles so, dass man es versteht.</p></div>
-<div><details><summary>Was kostet ein Gespräch?</summary><p>Nichts. Beratung und Ideen-Präsentation sind kostenlos. Sie zahlen erst, wenn Sie sich entscheiden.</p></details>
-<details><summary>Wie lange dauert eine Webseite?</summary><p>Kleine Seiten sind oft in wenigen Wochen online. Den Zeitplan bekommen Sie im Angebot.</p></details>
-<details><summary>Ich habe keine Texte und Bilder.</summary><p>Kein Problem. Wir besprechen zusammen, was auf Ihre Seite soll, und ich helfe bei den Texten.</p></details>
-<details><summary>Was, wenn Sie einmal ausfallen?</summary><p>Ihre Webseite gehört Ihnen. Sie bekommen alle Zugänge und eine kurze Anleitung.</p></details>
-<details><summary>Auch ausserhalb von Zürich?</summary><p>Ja. Beratung und Webseiten gehen per Telefon und Video in der ganzen Schweiz.</p></details></div></div></section>
+<div class="page" id="it-hilfe"><section><div class="w two"><div><span class="eye">IT-Hilfe</span><h2>Wenn etwas nicht geht.</h2><p class="intro">Computer langsam, E-Mail kaputt, Drucker streikt? Ich finde den Fehler und erkläre Ihnen danach in einfachen Worten, was los war.</p></div>
+<div class="card"><h3>Einzelhilfe</h3><div class="price">60<small> CHF pro Stunde</small></div><ul class="ck"><li>Computer, Handy, E-Mail, Drucker, WLAN</li><li>Per Telefon, Fernzugriff oder bei Ihnen</li><li>Neue Geräte einrichten</li><li>Ohne Vertrag, Sie zahlen nur den Aufwand</li><li>Erste Einschätzung am Telefon gratis</li></ul><a class="btn" href="#kontakt">Hilfe anfragen</a></div></div></section></div>
 
-<section id="kontakt"><div class="w two"><div><div class="kick">Kontakt</div><h2>Schreiben Sie mir.</h2><p class="intro">Unverbindlich und kostenlos.</p>
-<form class="fm" id="fm"><label>Worum geht es?<span class="req"> *</span><select id="ft"><option>Neue Webseite</option><option>Termin-System oder Kunden-Login</option><option>IT-Hilfe</option><option>Etwas anderes</option></select></label>
-<div class="r2"><label>Name<span class="req"> *</span><input id="fn" required autocomplete="name"></label><label>E-Mail<span class="req"> *</span><input id="fe" type="email" required autocomplete="email"></label></div>
-<label>Nachricht<span class="req"> *</span><textarea id="fx" rows="5" required></textarea></label><div><button class="btn" type="submit">Anfrage senden</button></div><p class="mu" style="font-size:.9rem;margin:0"><span class="req">*</span> Pflichtfelder</p></form></div>
-<div><h3 style="font-size:2.2rem;margin-bottom:1.4rem">Direkt erreichen</h3>
-<a class="dc" href="tel:+41766027703"><b>Anrufen</b><span>076 602 77 03</span></a>
-<a class="dc" href="https://wa.me/41766027703?text=Guten%20Tag%2C%20ich%20habe%20eine%20Frage." target="_blank" rel="noopener"><b>WhatsApp</b><span>Nachricht schreiben</span></a>
-<a class="dc" href="mailto:saidiqemali1@gmail.com"><b>E-Mail</b><span>saidiqemali1@gmail.com</span></a>
-<p class="mu" style="margin-top:1.5rem">Ich antworte persönlich und meist am gleichen Tag. Beratung per Telefon ist kostenlos.</p></div></div></section><footer><div class="w"><span>© 2026 Klarwerk, Inhaber Saidi Qemali, Zürich</span><span>Webseiten, Terminplanung und IT-Hilfe</span></div></footer></main>
-<script>document.getElementById('fm').onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};
-location.href='mailto:saidiqemali1@gmail.com?subject='+encodeURIComponent('Anfrage: '+g('ft'))+'&body='+encodeURIComponent('Guten Tag\n\n'+g('fx')+'\n\nFreundliche Grüsse\n'+g('fn')+'\nE-Mail: '+g('fe'))};</script><script>(function(){var d=document;d.documentElement.classList.add('js');
-function done(ev){if(ev.target!==this||ev.propertyName!=='transform')return;this.classList.remove('rv','in');this.style.transitionDelay='';this.removeEventListener('transitionend',done)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.addEventListener('transitionend',done);io.unobserve(e.target)}})},{threshold:.12});
-d.querySelectorAll('.tile,.list li,h2,.kick,.intro,.box,details,.strip div,.dc,form').forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i%4)*90+'ms';io.observe(e)});
-d.querySelectorAll('.tile').forEach(function(t){t.addEventListener('pointermove',function(ev){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(ev.clientX-r.left)+'px');t.style.setProperty('--my',(ev.clientY-r.top)+'px')})});
-var pb=d.getElementById('pb');addEventListener('scroll',function(){var m=d.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
-var h=d.querySelector('.hero');h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--hx',(e.clientX-r.left)+'px');h.style.setProperty('--hy',(e.clientY-r.top)+'px')});
-})();</script><script>(function(){var D=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'],T=['09:00','10:30','13:00','14:30','16:00'],di=-1,ti=-1,dy=document.getElementById('dy'),sl=document.getElementById('sl'),rs=document.getElementById('rs'),bk=document.getElementById('bk');
-function busy(i,j){return (i*2+j)%4===1}
-function draw(){dy.innerHTML='';sl.innerHTML='';
-D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d.slice(0,2);b.title=d;if(i===di)b.className='on';b.onclick=function(){di=i;if(ti>-1&&busy(i,ti))ti=-1;draw()};dy.appendChild(b)});
-T.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=di<0||busy(di,j);if(j===ti)b.className='on';b.onclick=function(){ti=j;draw()};sl.appendChild(b)});
-var ok=di>-1&&ti>-1;bk.disabled=!ok;rs.textContent=ok?D[di]+', '+T[ti]+' Uhr gewählt.':'Bitte zuerst einen Tag wählen.'}
-bk.onclick=function(){rs.textContent='✓ Termin bestätigt. Der Kunde bekommt sofort eine Bestätigung und am Vortag eine Erinnerung.'};draw()})();</script></body></html>
+<div class="page" id="ueber-mich">
+<section><div class="w two"><div><span class="eye">Über mich</span><h2>Ich bin Saidi.</h2><p class="intro">Ich bin 21 und gelernter Applikationsentwickler. Danach habe ich als System Engineer Firmen-Systeme betreut. Heute baue ich Webseiten und löse IT-Probleme. Ich erkläre alles so, dass man es versteht.</p></div>
+<div><details><summary>Was kostet ein Gespräch?</summary><p>Nichts. Beratung und Ideen-Präsentation sind kostenlos. Sie zahlen erst, wenn Sie sich entscheiden.</p></details><details><summary>Wie lange dauert eine Webseite?</summary><p>Kleine Seiten sind oft in wenigen Wochen online. Den Zeitplan bekommen Sie im Angebot.</p></details><details><summary>Ich habe keine Texte und Bilder.</summary><p>Kein Problem. Wir besprechen zusammen, was auf Ihre Seite soll, und ich helfe bei den Texten.</p></details><details><summary>Was, wenn Sie einmal ausfallen?</summary><p>Ihre Webseite gehört Ihnen. Sie bekommen alle Zugänge und eine kurze Anleitung.</p></details><details><summary>Auch ausserhalb von Zürich?</summary><p>Ja. Beratung und Webseiten gehen per Telefon und Video in der ganzen Schweiz.</p></details></div></div></section>
+<section style="padding-top:0"><div class="w"><h2>Sie entscheiden zuletzt.</h2><div class="grid" style="margin-top:1.5rem"><div class="card"><h3>Gespräch und Ideen gratis</h3><p class="mu">Sie sehen, was ich vorschlage, bevor Sie etwas bezahlen.</p></div><div class="card"><h3>Festpreis vorab</h3><p class="mu">Keine Überraschungen. Der Preis ändert sich nur, wenn Sie den Umfang ändern.</p></div><div class="card"><h3>Alles gehört Ihnen</h3><p class="mu">Zugänge und Inhalte gehören Ihnen. Jede andere Fachperson kann jederzeit übernehmen.</p></div></div></div></section></div>
+
+<div class="page" id="kontakt"><section><div class="w two"><div><span class="eye">Kontakt</span><h2>Schreiben Sie mir.</h2><p class="intro">Unverbindlich und kostenlos.</p>
+<form class="fm" id="fm"><label>Worum geht es? *<select id="ft"><option>Neue Webseite</option><option>Termin-System oder Kunden-Login</option><option>IT-Hilfe</option><option>Etwas anderes</option></select></label><label>Name *<input id="fn" required autocomplete="name"></label><label>E-Mail *<input id="fe" type="email" required autocomplete="email"></label><label>Nachricht *<textarea id="fx" rows="5" required></textarea></label><button class="btn" type="submit">Anfrage senden</button></form></div>
+<div><h3 style="margin-bottom:1.2rem">Direkt erreichen</h3><a class="dc" href="tel:+41766027703"><b>Anrufen</b><span>076 602 77 03</span></a><a class="dc" href="https://wa.me/41766027703?text=Guten%20Tag%2C%20ich%20habe%20eine%20Frage." target="_blank" rel="noopener"><b>WhatsApp</b><span>Nachricht schreiben</span></a><a class="dc" href="mailto:saidiqemali1@gmail.com"><b>E-Mail</b><span>saidiqemali1@gmail.com</span></a><p class="mu" style="margin-top:1.2rem">Ich antworte persönlich und meist am gleichen Tag. Beratung per Telefon ist kostenlos.</p></div></div></section></div>
+</main>
+<footer><div class="w"><span>© 2026 Klarwerk, Inhaber Saidi Qemali, Zürich</span><span>Webseiten, Terminplanung und IT-Hilfe</span></div></footer>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+
+/* Unterseiten */
+var PAGES=['start','demo','leistungen','it-hilfe','ueber-mich','kontakt'];
+var TITLES={start:'Webseiten mit Terminplanung & IT-Hilfe in Zürich',demo:'Live-Demo','leistungen':'Webseiten & Preise','it-hilfe':'IT-Hilfe','ueber-mich':'Über mich',kontakt:'Kontakt'};
+function route(){var p=location.hash.slice(1);if(PAGES.indexOf(p)<0)p='start';
+PAGES.forEach(function(x){$(x).classList.toggle('on',x===p)});
+document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.hash==='#'+p)});
+document.title='Klarwerk – '+TITLES[p];window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+$('fm').onsubmit=function(e){e.preventDefault();location.href='mailto:saidiqemali1@gmail.com?subject='+encodeURIComponent('Anfrage: '+$('ft').value)+'&body='+encodeURIComponent('Guten Tag\n\n'+$('fx').value+'\n\nFreundliche Grüsse\n'+$('fn').value+'\nE-Mail: '+$('fe').value)};
+
+/* Demo */
+var SV=[['Beratung','30 Min.'],['Besichtigung','60 Min.'],['Service','45 Min.']],DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'],TIMES=['09:00','10:30','13:00','14:30','16:00'];
+var COLORS=['#4F7CFF','#0E9F6E','#E0562F','#8B5CF6','#D6336C'],TABS=[['book','Termin buchen'],['login','Kunden-Login'],['pay','Rechnungen']],DEVS=[['pc','Computer'],['phone','Handy']];
+var s,tab='book',dev='pc',color=COLORS[0],timer;
+function fresh(){s={step:1,sv:-1,day:-1,time:-1,name:'',logged:false,mail:-1,
+book:{'0-0':['M. Keller','Beratung'],'1-1':['S. Frei','Service'],'2-3':['L. Weber','Besichtigung'],'4-2':['R. Huber','Beratung']},
+inv:[['RE-1042',480,'seit 5 Tagen fällig',false],['RE-1043',120,'fällig in 3 Tagen',false],['RE-1044',950,'seit 12 Tagen fällig',false]],
+feed:[['📅','<b>Termin:</b> Di 10:30 · Service · S. Frei','vor 1 Std.'],['✉️','<b>Neue Anfrage</b> über das Kontaktformular','vor 2 Std.']]}}
+function firm(){return $('firm').value.trim()||'Muster AG'}
+function slug(){return firm().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/\s+(ag|gmbh)$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ihre-firma'}
+function log(i,t){s.feed.unshift([i,t,'gerade eben']);s.feed=s.feed.slice(0,4)}
+function toast(t){var e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){e.classList.remove('on')},3200)}
+function opt(act,i,html,on,off){return '<button type="button" class="o'+(on?' on':'')+'" data-a="'+act+'" data-i="'+i+'"'+(off?' disabled':'')+'>'+html+'</button>'}
+function btn(act,label,off,cls,i){return '<button type="button" class="btn '+(cls||'cb')+'" data-a="'+act+'" data-i="'+(i||0)+'"'+(off?' disabled':'')+'>'+label+'</button>'}
+
+function booking(){
+var h='<div class="steps">'+[1,2,3].map(function(n){return '<span class="'+(s.step>=n?'on':'')+'"></span>'}).join('')+'</div>';
+if(s.step===1)return h+'<h3>Was dürfen wir für Sie tun?</h3><p class="sub">Schritt 1 von 3 · Leistung wählen</p><div class="opts">'+SV.map(function(x,i){return opt('sv',i,'<b>'+x[0]+'</b><small>'+x[1]+'</small>',s.sv===i)}).join('')+'</div>';
+if(s.step===2)return h+'<h3>Wann passt es Ihnen?</h3><p class="sub">Schritt 2 von 3 · '+SV[s.sv][0]+'</p><span class="lbl">Tag</span><div class="days">'+DAYS.map(function(d,i){return opt('day',i,'<b>'+d.slice(0,2)+'</b>',s.day===i)}).join('')+'</div><span class="lbl">Freie Uhrzeiten</span><div class="times">'+(s.day<0?'<span class="sub">Bitte zuerst einen Tag wählen.</span>':TIMES.map(function(t,i){return opt('time',i,t,s.time===i,!!s.book[s.day+'-'+i])}).join(''))+'</div><div class="sum">'+btn('back','← Zurück',false,'lite')+btn('next','Weiter →',s.time<0)+'</div>';
+if(s.step===3)return h+'<h3>Fast geschafft.</h3><p class="sub">Schritt 3 von 3 · Ihre Angaben</p><span class="lbl">Ihr Name</span><input id="nm" maxlength="30" placeholder="z. B. Anna Meier" autocomplete="off" value="'+esc(s.name)+'"><div class="sum"><div><b>'+SV[s.sv][0]+'</b><br>'+DAYS[s.day]+', '+TIMES[s.time]+' Uhr</div></div><div class="sum">'+btn('back','← Zurück',false,'lite')+btn('confirm','Termin bestätigen',s.name.trim().length<2)+'</div>';
+return '<div class="done"><div class="tick">✓</div><h3>Termin bestätigt</h3><p class="sub">'+SV[s.sv][0]+' am '+DAYS[s.day]+', '+TIMES[s.time]+' Uhr.<br>Die Bestätigung kommt per E-Mail, am Vortag folgt eine Erinnerung.</p>'+btn('again','Neuen Termin buchen')+'</div>'}
+
+function login(){
+if(!s.logged)return '<h3>Kunden-Login</h3><p class="sub">Die Demo-Daten sind schon ausgefüllt.</p><span class="lbl">E-Mail</span><input value="anna.meier@beispiel.ch" readonly><span class="lbl">Passwort</span><input type="password" value="demo1234" readonly><div class="btns">'+btn('login','Anmelden')+'</div>';
+var mine=Object.keys(s.book).filter(function(k){return s.book[k][2]}).sort();
+return '<h3>Willkommen zurück, Anna.</h3><p class="sub">Ihr persönlicher Bereich</p><span class="lbl">Ihre Termine</span>'+(mine.length?mine.map(function(k){var p=k.split('-');return '<div class="row"><div><b>'+s.book[k][1]+'</b><small>'+DAYS[p[0]]+', '+TIMES[p[1]]+' Uhr · '+esc(s.book[k][0])+'</small></div><span class="tag g">Bestätigt</span></div>'}).join(''):'<div class="row">Noch kein Termin gebucht.</div>')+'<span class="lbl">Ihre Rechnungen</span>'+s.inv.map(function(r){return '<div class="row"><div><b>'+r[0]+'</b><small>'+r[2]+'</small></div><b>CHF '+r[1]+'.00</b></div>'}).join('')+'<div class="btns">'+btn('go','Termin buchen',false,'cb','book')+btn('logout','Abmelden',false,'lite')+'</div>'}
+
+function pay(){
+var h='<h3>Offene Rechnungen</h3><p class="sub">Verwaltungsbereich Ihrer Webseite · ein Klick pro Erinnerung</p>'+s.inv.map(function(r,i){return '<div class="row"><div><b>'+r[0]+' · CHF '+r[1]+'.00</b><small>'+r[2]+'</small></div>'+(r[3]?'<span class="tag g">Erinnert ✓</span>':btn('remind','Erinnern',false,'cb s',i))+'</div>'}).join('')+'<div class="btns">'+btn('all','Alle erinnern',s.inv.every(function(r){return r[3]}))+'</div>';
+if(s.mail>-1){var r=s.inv[s.mail];h+='<div class="mail"><small>Vorschau der E-Mail · Betreff: Erinnerung zur Rechnung '+r[0]+'</small>Guten Tag<br><br>Die Rechnung '+r[0]+' über CHF '+r[1]+'.00 ist noch offen ('+r[2]+'). Sie können sie bequem mit der QR-Rechnung bezahlen.<br><br>Freundliche Grüsse<br>'+esc(firm())+'</div>'}
+return h}
+
+function chrome(){var f=firm();$('fname').textContent=f;$('mark').textContent=f.charAt(0).toUpperCase();
+$('url').textContent='🔒 '+slug()+'.ch/'+{book:'termin',login:'login',pay:'rechnungen'}[tab]}
+function seg(id,list,cur,act){$(id).innerHTML=list.map(function(x){return '<button type="button" class="'+(x[0]===cur?'on':'')+'" data-a="'+act+'" data-i="'+x[0]+'">'+x[1]+'</button>'}).join('')}
+function owner(flash){
+var open=s.inv.reduce(function(a,r){return a+r[1]},0),n=s.inv.filter(function(r){return r[3]}).length;
+$('k1').textContent=Object.keys(s.book).length;$('k2').textContent='CHF '+open.toLocaleString('de-CH');$('k3').textContent=n+' / '+s.inv.length;
+var h='<span></span>'+DAYS.map(function(d){return '<span>'+d.slice(0,2)+'</span>'}).join('');
+TIMES.forEach(function(t,j){h+='<span>'+t+'</span>';DAYS.forEach(function(d,i){var k=i+'-'+j,b=s.book[k];h+=b?'<div class="b'+(k===flash?' new':'')+'" title="'+esc(b[0]+' · '+b[1])+'"><b>'+esc(b[0])+'</b><small>'+b[1]+'</small></div>':'<div></div>'})});
+$('cal').innerHTML=h;
+$('feed').innerHTML=s.feed.map(function(f){return '<li><span>'+f[0]+'</span><span>'+f[1]+'</span><small>'+f[2]+'</small></li>'}).join('')}
+function draw(flash){
+$('demo').style.setProperty('--c',color);chrome();seg('tabs',TABS,tab,'go');seg('dev',DEVS,dev,'dev');
+$('sw').innerHTML=COLORS.map(function(c,i){return '<button type="button" aria-label="Farbe '+(i+1)+'" class="'+(c===color?'on':'')+'" style="--k:'+c+'" data-a="color" data-i="'+i+'"></button>'}).join('');
+$('win').classList.toggle('phone',dev==='phone');
+$('app').innerHTML={book:booking,login:login,pay:pay}[tab]();owner(flash)}
+
+function remind(i){var r=s.inv[i];if(r[3])return;r[3]=true;s.mail=i;log('🔔','<b>Erinnerung gesendet:</b> '+r[0]+' · CHF '+r[1]+'.00')}
+var A={
+sv:function(i){s.sv=+i;s.step=2},
+day:function(i){s.day=+i;s.time=-1},
+time:function(i){s.time=+i},
+next:function(){s.step=3},
+back:function(){s.step--},
+confirm:function(){if(s.name.trim().length<2)return;var k=s.day+'-'+s.time,n=s.name.trim();s.book[k]=[n,SV[s.sv][0],true];s.step=4;
+log('📅','<b>Neuer Termin:</b> '+DAYS[s.day].slice(0,2)+' '+TIMES[s.time]+' · '+SV[s.sv][0]+' · '+esc(n));toast('<b>📅 Neuer Termin eingegangen</b><br>'+esc(n)+', '+DAYS[s.day]+' '+TIMES[s.time]+' Uhr');return k},
+again:function(){s.step=1;s.sv=s.day=s.time=-1;s.name=''},
+login:function(){s.logged=true;log('🔐','<b>Kunden-Login:</b> Anna Meier hat sich angemeldet')},
+logout:function(){s.logged=false},
+remind:function(i){remind(+i);toast('<b>🔔 Erinnerung gesendet</b><br>'+s.inv[i][0])},
+all:function(){s.inv.forEach(function(r,i){remind(i)});toast('<b>🔔 Alle Erinnerungen gesendet</b>')},
+go:function(i){tab=i},
+dev:function(i){dev=i},
+color:function(i){color=COLORS[i]}};
+$('demo').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;var k=A[b.dataset.a](b.dataset.i);draw(k)});
+$('app').addEventListener('input',function(e){if(e.target.id!=='nm')return;s.name=e.target.value;$('app').querySelector('[data-a=confirm]').disabled=s.name.trim().length<2});
+$('app').addEventListener('keydown',function(e){if(e.target.id==='nm'&&e.key==='Enter'&&s.name.trim().length>1)draw(A.confirm())});
+$('firm').addEventListener('input',function(){chrome();if(tab==='pay')draw()});
+$('reset').onclick=function(){fresh();tab='book';dev='pc';color=COLORS[0];$('firm').value='';draw()};
+fresh();draw();
+})();
+</script></body></html>
