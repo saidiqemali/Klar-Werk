@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08090D;--s1:#10121A;--s2:#171A25;--line:rgba(255,255,255,.09);--ink:#F4F5F8;--mu:#9CA3B4;--a:#4F7CFF;--a2:#22D3EE;--ok:#34D399;--warn:#FBBF24;--d:"Sora","Inter",system-ui,sans-serif;color-scheme:dark}
+:root{--bg:#08090D;--s1:#10121A;--s2:#171A25;--line:rgba(255,255,255,.09);--ink:#F4F5F8;--mu:#9CA3B4;--a:#4F7CFF;--a2:#22D3EE;--ok:#34D399;--hbg:rgba(8,9,13,.78);--cell:rgba(255,255,255,.035);--d:"Sora","Inter",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 45vh at 80% -5%,rgba(79,124,255,.22),transparent 70%),radial-gradient(45vw 40vh at 0% 30%,rgba(34,211,238,.1),transparent 70%)}
@@ -16,7 +16,7 @@ h1{font-size:clamp(2.5rem,6.4vw,5rem)}h2{font-size:clamp(1.8rem,3.8vw,2.9rem);ma
 p{margin:0 0 1rem}.mu{color:var(--mu)}
 .grad{background:linear-gradient(100deg,var(--a2),var(--a) 60%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
 .w{width:min(1140px,100% - 2.5rem);margin-inline:auto}.wide{width:min(1500px,100% - 2rem);margin-inline:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(8,9,13,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--hbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 header .wide{display:flex;align-items:center;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
 .logo{font:700 1.35rem var(--d);margin-right:auto}.logo b{color:var(--a2)}
 nav{display:flex;gap:.25rem;overflow-x:auto}
@@ -29,7 +29,7 @@ nav a:hover{color:var(--ink)}nav a.on{background:var(--s2);color:var(--ink)}
 .btn.o{background:var(--s1);border-color:var(--line);color:var(--ink)}.btn.s{padding:.55rem 1rem;font-size:.86rem;border-radius:11px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
-.page{display:none}.page.on{display:block;animation:in .45s ease both}
+.page{display:none}.page.on{display:block;animation:in .45s ease backwards}#stage,#colCust,#colOwn{scroll-margin-top:84px}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 section{padding:clamp(3rem,7vw,5.5rem) 0}
 .eye{display:inline-block;padding:.3rem .85rem;border:1px solid var(--line);border-radius:99px;background:var(--s1);color:var(--a2);font-size:.82rem;font-weight:600;margin-bottom:1.1rem}
@@ -57,65 +57,124 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a2)}select 
 footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--mu);font-size:.88rem}footer .w{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 
 /* ---------- Demo ---------- */
-#demo{--c:#4F7CFF}
-.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;padding:2.2rem 0 1.4rem}
+#demo{--c:#4F7CFF;padding-bottom:1px}
+#demo.full{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--bg);animation:none}
+#demo.full .dhead{padding:0 0 .7rem;justify-content:flex-end}#demo.full .dhead>div:first-child,#demo.full .cta{display:none}#demo.full .wide{width:calc(100% - 1.5rem);padding-top:.8rem}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;padding:2rem 0 1.3rem}
 .dhead h1{font-size:clamp(2rem,4.2vw,3.2rem)}.dhead p{margin:.5rem 0 0}
-.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:20px;background:var(--s1);margin-bottom:1rem}
-.tools label{flex:1 1 210px;max-width:300px}.tools input{background:var(--s2);padding:.6rem .85rem}
-.sw{display:flex;gap:.5rem;padding:.35rem 0}.sw button{width:32px;height:32px;border-radius:50%;border:3px solid transparent;background:var(--k)}.sw button.on{border-color:#fff}
-.seg{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:14px;background:var(--s2);border:1px solid var(--line);max-width:100%;overflow-x:auto}
-.seg button{border:0;background:none;color:var(--mu);padding:.55rem 1rem;border-radius:10px;font-weight:600;font-size:.88rem;white-space:nowrap}.seg button.on{background:var(--c);color:#fff}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.tools{display:flex;gap:1rem 1.4rem;flex-wrap:wrap;align-items:flex-end;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:20px;background:var(--s1);margin-bottom:.8rem}
+.tools label{flex:1 1 180px;max-width:260px}.tools input{background:var(--s2);padding:.55rem .85rem}
 .tl{font-size:.85rem;font-weight:500;color:var(--mu);display:grid;gap:.35rem;max-width:100%}
-.stage{display:grid;gap:1rem;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch;padding-bottom:1rem}
-@media(max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}}
-.who{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;font-weight:600}.who i{font-style:normal;font-size:.75rem;padding:.15rem .6rem;border-radius:99px;background:var(--s2);color:var(--mu)}
-.col{display:flex;flex-direction:column}
-.win{flex:1;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -45px var(--c)}
-.cust{background:#F6F7FB;color:#161A26;color-scheme:light;min-height:690px;display:flex;flex-direction:column;width:100%;margin-inline:auto;transition:max-width .4s}
-.cust.phone{max-width:390px;border-radius:40px;border:9px solid #262B3A}
-.bar{display:flex;align-items:center;gap:.4rem;padding:.75rem 1rem;background:#E9EBF2}.bar i{width:11px;height:11px;border-radius:50%;background:#C5C9D6}
-.bar span{margin-left:.6rem;flex:1;background:#fff;border-radius:8px;padding:.25rem .8rem;font-size:.8rem;color:#6A7183;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.site{display:flex;align-items:center;gap:.7rem;padding:1.1rem 1.6rem;background:#fff;border-bottom:1px solid #E5E7EF;font:700 1.15rem var(--d)}
-.mark{width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
-.body{padding:1.6rem;flex:1}.body h3{font-size:1.5rem}.sub{color:#6A7183;margin-bottom:1.2rem}
-.steps{display:flex;gap:.4rem;margin-bottom:1.5rem}.steps span{flex:1;height:6px;border-radius:9px;background:#DFE2EC;transition:background .3s}.steps span.on{background:var(--c)}
-.lbl{display:block;font-size:.8rem;font-weight:600;color:#6A7183;margin:1.1rem 0 .5rem}
-.opts{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-.days{display:grid;gap:.45rem;grid-template-columns:repeat(5,1fr)}
-.times{display:flex;gap:.5rem;flex-wrap:wrap}
-.o{border:1.5px solid #E0E3ED;background:#fff;color:#161A26;border-radius:14px;padding:.75rem .8rem;text-align:left;transition:border-color .2s,transform .2s}
-.o:hover:not(:disabled){border-color:var(--c);transform:translateY(-2px)}.o b{display:block;font-size:.95rem}.o small{color:#6A7183}
-.o.on{background:var(--c);border-color:var(--c);color:#fff}.o.on small{color:#fff}.o:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.days .o{text-align:center;padding:.6rem .2rem}.times .o{min-width:82px;text-align:center;font-weight:600}
-.cust input{background:#fff;color:#161A26;border:1.5px solid #E0E3ED}.cust input:focus{border-color:var(--c)}
-.sum{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1.5px dashed #CDD2E0}
-.cb{background:var(--c)}.cb:hover:not(:disabled){box-shadow:0 14px 30px -12px var(--c)}
-.lite{background:#fff;color:#161A26;border:1.5px solid #E0E3ED}
-.done{text-align:center;padding:3rem 0}.done .tick{width:90px;height:90px;border-radius:50%;margin:0 auto 1.3rem;display:grid;place-items:center;background:var(--c);color:#fff;font-size:2.6rem;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:scale(0)}}
-.row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.9rem 1.1rem;margin-bottom:.6rem;border-radius:14px;background:#fff;border:1px solid #E5E7EF}.row small{display:block;color:#6A7183}
-.tag{font-size:.75rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;background:#FEF3C7;color:#92400E}.tag.g{background:#D1FAE5;color:#065F46}
-.mail{margin-top:1.2rem;padding:1.2rem;border-radius:16px;background:#fff;border:1px solid #E5E7EF;font-size:.92rem;animation:in .4s both}.mail small{display:block;color:#6A7183;border-bottom:1px solid #E5E7EF;padding-bottom:.6rem;margin-bottom:.8rem}
+.sw{display:flex;gap:.45rem;padding:.3rem 0}.sw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:var(--k);box-shadow:0 0 14px -3px var(--k)}.sw button.on{border-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--mu);padding:.5rem .85rem;border-radius:10px;font-weight:600;font-size:.86rem;white-space:nowrap}.seg button.on{background:var(--c);color:#fff}
+.quest{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.quest b{font:600 .9rem var(--d);margin-right:.4rem}
+.quest button{display:flex;align-items:center;gap:.5rem;padding:.45rem .85rem .45rem .5rem;border-radius:99px;border:1px solid var(--line);background:var(--s1);font-size:.84rem;font-weight:500}
+.quest button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--s2);font-size:.72rem;font-weight:700}
+.quest button:hover{border-color:var(--c)}.quest button.done{border-color:var(--ok)}.quest button.done i{background:var(--ok);color:#fff;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.meter{flex:1 1 100%;height:4px;border-radius:9px;background:var(--s2);overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--ok));transition:width .5s}
+.stage{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:1rem}
+.stage.v-cust,.stage.v-own{grid-template-columns:minmax(0,1fr)}.stage.v-cust #colOwn,.stage.v-own #colCust{display:none}
+@media(max-width:1150px){.stage{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;min-width:0}
+.who{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;font-weight:600}.who i{font-style:normal;font-size:.74rem;padding:.15rem .6rem;border-radius:99px;background:var(--s2);color:var(--mu)}
+.win{height:max(820px,calc(100vh - 110px));border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 45px 100px -50px var(--c);display:flex;flex-direction:column}
+.scroll{flex:1;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin}
 
-.own{background:linear-gradient(170deg,var(--s2),var(--s1));padding:1.3rem;min-width:0}
-.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font:600 1.1rem var(--d)}
+/* Kundenwebseite */
+.cust{background:#F7F8FC;color:#151926;color-scheme:light;width:100%;margin-inline:auto;transition:max-width .4s,border-radius .4s}
+.cust.phone{max-width:400px;border-radius:46px;border:10px solid #242938}
+.bar{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;background:#E9EBF3}.bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.bar i+i{background:#FEBC2E}.bar i+i+i{background:#28C840}
+.bar span{margin-left:.6rem;flex:1;background:#fff;border-radius:8px;padding:.25rem .8rem;font-size:.8rem;color:#646C80;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.site{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding:.85rem 1.3rem;background:#fff;border-bottom:1px solid #E6E8F0}
+.brand{display:flex;align-items:center;gap:.65rem;font:700 1.05rem var(--d);min-width:0}
+.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;display:grid;place-items:center;flex:none}
+.snav{display:flex;gap:.15rem;flex-wrap:wrap}.snav button{border:0;background:none;padding:.4rem .7rem;border-radius:9px;font-size:.85rem;font-weight:600;color:#646C80}.snav button.on{background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+#app{container-type:inline-size}
+.body{padding:1.5rem;animation:in .35s both}.body h3{font-size:1.45rem}.sub{color:#646C80;margin-bottom:1.1rem}
+.hr{padding:2.6rem 1.8rem;color:#fff;background:radial-gradient(90% 120% at 90% 0%,rgba(255,255,255,.28),transparent 55%),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#070914));position:relative;overflow:hidden}
+.hr::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:42px solid rgba(255,255,255,.09);right:-80px;bottom:-110px}
+.hr .em{font-size:2.6rem;display:block;margin-bottom:.6rem}.hr h3{font-size:clamp(1.7rem,6cqw,2.6rem);max-width:15ch}.hr p{opacity:.9;max-width:40ch;margin:.7rem 0 1.4rem}
+.hr .btn{background:#fff;color:#111522;position:relative;z-index:1}
+.open{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.18);padding:.25rem .75rem;border-radius:99px;margin:0 0 1rem}.open::before{content:"";width:7px;height:7px;border-radius:50%;background:#6EE7B7}
+.opts{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pick{border:1.5px solid #E1E4EE;background:#fff;color:#151926;border-radius:16px;padding:.85rem .95rem;text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s}
+.pick:hover:not(:disabled){border-color:var(--c);transform:translateY(-3px);box-shadow:0 14px 26px -18px var(--c)}.pick b{display:block}.pick small{display:block;color:#646C80}.pick em{display:block;font:700 1.05rem var(--d);font-style:normal;margin-top:.45rem;color:var(--c)}
+.pick .ic{font-size:1.6rem;display:block;margin-bottom:.3rem}
+.pick.on{background:var(--c);border-color:var(--c);color:#fff}.pick.on small,.pick.on em{color:#fff}.pick:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.days{display:grid;gap:.45rem;grid-template-columns:repeat(5,minmax(0,1fr))}.days .pick{text-align:center;padding:.6rem .1rem}
+.times{display:flex;gap:.5rem;flex-wrap:wrap}.times .pick{min-width:84px;text-align:center;font-weight:600}
+.steps{display:flex;gap:.4rem;margin-bottom:1.3rem}.steps span{flex:1;height:6px;border-radius:9px;background:#DFE2ED;transition:background .3s}.steps span.on{background:var(--c)}
+.lbl{display:block;font-size:.78rem;font-weight:700;color:#646C80;margin:1.2rem 0 .5rem}
+.cust input{background:#fff;color:#151926;border:1.5px solid #E1E4EE}.cust input:focus{border-color:var(--c)}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.sum{margin-top:1.3rem}
+.box{padding:1rem 1.2rem;border-radius:16px;background:#fff;border:1.5px dashed #CDD2E1;margin-top:1rem}
+.cb{background:var(--c)}.cb:hover:not(:disabled){box-shadow:0 14px 30px -12px var(--c)}
+.lite{background:#fff;color:#151926;border-color:#E1E4EE}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.8rem 1rem;margin-bottom:.55rem;border-radius:14px;background:#fff;border:1px solid #E6E8F0;color:#151926}.row small{display:block;color:#646C80}
+.tag{display:inline-block;font-size:.73rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;background:#FEF3C7;color:#92400E;white-space:nowrap}.tag.g{background:#D1FAE5;color:#065F46}.tag.r{background:#FEE2E2;color:#991B1B}
+.done{text-align:center;padding:2rem 0}.done .tick{width:92px;height:92px;border-radius:50%;margin:0 auto 1.2rem;display:grid;place-items:center;background:var(--c);color:#fff;font-size:2.6rem;box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 18%,transparent);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.sms{max-width:360px;margin:1.3rem auto;text-align:left;padding:.9rem 1.1rem;border-radius:18px 18px 18px 5px;background:#E8EAF2;font-size:.9rem}.sms small{display:block;color:#646C80;font-weight:600}
+.bill{margin-top:1rem;background:#fff;border:1px solid #D8DCE8;border-radius:16px;overflow:hidden;animation:in .35s both}
+.bill header{all:unset;display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1.1rem;border-bottom:1px dashed #C6CBDA;font-weight:700}
+.bill .in{display:flex;gap:1.1rem;flex-wrap:wrap;padding:1.1rem}
+.qr{width:128px;height:128px;flex:none;display:grid;place-items:center;text-align:center;border:2px dashed #9AA1B5;border-radius:10px;background:repeating-linear-gradient(45deg,#F1F2F7 0 8px,#fff 8px 16px);font-weight:700;font-size:.8rem;color:#646C80}
+.chat{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1rem}
+.msg{max-width:80%;padding:.6rem .95rem;border-radius:18px;animation:in .3s both;overflow-wrap:anywhere}.msg.in{align-self:flex-start;background:#fff;border:1px solid #E6E8F0;border-bottom-left-radius:5px}.msg.me{align-self:flex-end;background:var(--c);color:#fff;border-bottom-right-radius:5px}
+.quick{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}.quick button{border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);background:#fff;color:var(--c);border-radius:99px;padding:.35rem .8rem;font-size:.83rem;font-weight:600}
+.send{display:flex;gap:.5rem}
+@container (max-width:430px){.body{padding:1.1rem}.opts{grid-template-columns:1fr 1fr}.hr{padding:2rem 1.2rem}}
+
+/* Verwaltung */
+.own{background:linear-gradient(170deg,var(--s2),var(--s1) 45%)}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.85rem 1.2rem;border-bottom:1px solid var(--line);font:600 1.05rem var(--d)}
 .live{font:600 .78rem "Inter";color:var(--ok);animation:blk 1.8s infinite}@keyframes blk{50%{opacity:.4}}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.kpi div{padding:.85rem;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.03)}.kpi small{display:block;color:var(--mu);font-size:.76rem}.kpi strong{font:700 clamp(1.15rem,2vw,1.6rem) var(--d)}
-.sec{margin:1.3rem 0 .6rem;font-size:.8rem;font-weight:600;color:var(--mu)}
-.cal{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));gap:4px;font-size:.74rem}
-.cal>span{color:var(--mu);display:flex;align-items:center;justify-content:center}
-.cal>div{height:46px;border-radius:9px;background:rgba(255,255,255,.035);padding:.25rem .35rem;overflow:hidden;line-height:1.25}
-.cal>div.b{background:color-mix(in srgb,var(--c) 28%,transparent);border-left:3px solid var(--c)}.cal>div.b b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal>div.b small{color:var(--mu);display:block;white-space:nowrap;overflow:hidden}
-.cal>div.new{animation:flash 1.6s ease 2}@keyframes flash{50%{background:var(--c);transform:scale(1.07)}}
-#feed{list-style:none;margin:0;padding:0}#feed li{display:flex;gap:.7rem;padding:.65rem 0;border-top:1px solid var(--line);font-size:.9rem;animation:in .5s both}#feed li small{margin-left:auto;color:var(--mu);white-space:nowrap}
-#toast{position:fixed;right:1rem;bottom:1rem;z-index:50;max-width:min(360px,100% - 2rem);padding:1rem 1.2rem;border-radius:16px;background:#fff;color:#161A26;box-shadow:0 20px 50px -10px #000;font-size:.92rem;opacity:0;transform:translateY(30px);pointer-events:none;transition:.35s}#toast.on{opacity:1;transform:none}
-@media(max-width:520px){.body{padding:1.1rem}.site{padding:.9rem 1.1rem}.cal{grid-template-columns:36px repeat(5,minmax(0,1fr));font-size:.66rem}}
-.cust.phone .body{padding:1.1rem}.cust.phone .opts{grid-template-columns:1fr}
+.onav{display:flex;gap:.2rem;flex-wrap:wrap;padding:.55rem .8rem;border-bottom:1px solid var(--line)}
+.onav button{border:0;background:none;color:var(--mu);padding:.45rem .75rem;border-radius:10px;font-weight:600;font-size:.85rem}.onav button.on{background:color-mix(in srgb,var(--c) 24%,transparent);color:var(--ink)}
+.badge{display:inline-block;min-width:18px;margin-left:.35rem;padding:0 .3rem;border-radius:99px;background:#EF4444;color:#fff;font-size:.7rem;line-height:18px;text-align:center}
+#own{container-type:inline-size}.ob{padding:1.1rem 1.2rem}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}@container (max-width:560px){.kpi{grid-template-columns:1fr 1fr}}
+.kpi button{text-align:left;padding:.85rem;border-radius:16px;border:1px solid var(--line);background:var(--cell);transition:border-color .2s,transform .2s}.kpi button:hover{border-color:var(--c);transform:translateY(-2px)}
+.kpi small{display:block;color:var(--mu);font-size:.76rem;line-height:1.3}.kpi strong{display:block;font:700 1.4rem var(--d);margin-top:.25rem}
+.sec{margin:1.3rem 0 .6rem;font-size:.8rem;font-weight:700;color:var(--mu)}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;height:150px;padding:.9rem;border-radius:16px;border:1px solid var(--line);background:var(--cell)}
+.chart div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.3rem;font-size:.75rem;color:var(--mu)}.chart i{width:100%;max-width:54px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 30%,transparent));transition:height .6s}.chart b{color:var(--ink)}
+.item{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:.75rem .9rem;margin-bottom:.5rem;border-radius:14px;border:1px solid var(--line);background:var(--cell)}
+.item>div{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--mu)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:.82rem;color:#fff;background:linear-gradient(135deg,var(--c),#8B5CF6)}
+.mini{border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:.38rem .75rem;font-size:.8rem;font-weight:600}.mini:hover:not(:disabled){border-color:var(--c)}.mini.p{background:var(--c);border-color:var(--c);color:#fff}.mini:disabled{opacity:.45;cursor:default}
+.cal{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:5px;font-size:.76rem}
+.cal>span{color:var(--mu);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.cal>button{height:62px;border:1px solid transparent;border-radius:10px;background:var(--cell);padding:.3rem .4rem;text-align:left;overflow:hidden;line-height:1.3;min-width:0}
+.cal>button:hover{border-color:var(--c)}.cal>button b,.cal>button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal>button small{color:var(--mu)}
+.cal>button.b{background:color-mix(in srgb,var(--c) 28%,transparent);border-left:3px solid var(--c)}.cal>button.x{background:repeating-linear-gradient(45deg,var(--cell) 0 6px,transparent 6px 12px);color:var(--mu)}.cal>button.sel{border-color:var(--ink)}
+.cal>button.new{animation:flash 1.4s ease 2}@keyframes flash{50%{background:var(--c);transform:scale(1.08)}}
+.detail{margin-top:1rem;padding:1rem;border-radius:16px;border:1px solid var(--c);animation:in .3s both}
+.feed{list-style:none;margin:0;padding:0}.feed li{display:flex;gap:.7rem;padding:.6rem 0;border-top:1px solid var(--line);font-size:.88rem;animation:in .5s both;overflow-wrap:anywhere}.feed li small{margin-left:auto;color:var(--mu);white-space:nowrap}
+.mail{margin-top:1rem;padding:1.1rem;border-radius:16px;background:#fff;color:#151926;font-size:.9rem;animation:in .4s both}.mail small{display:block;color:#646C80;border-bottom:1px solid #E6E8F0;padding-bottom:.5rem;margin-bottom:.7rem}
+#toast{position:fixed;right:1rem;bottom:1rem;z-index:60;max-width:min(370px,100% - 2rem);padding:.95rem 1.2rem;border-radius:18px;background:#fff;color:#151926;box-shadow:0 22px 55px -12px rgba(0,0,0,.6);font-size:.9rem;opacity:0;transform:translateY(30px) scale(.95);pointer-events:none;transition:.35s}#toast.on{opacity:1;transform:none}
+#cap{position:fixed;left:50%;bottom:1rem;z-index:55;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);display:none;align-items:center;gap:.9rem;padding:.75rem .8rem .75rem 1.3rem;border-radius:99px;background:#0D101A;color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 50px -10px #000;font-weight:600;font-size:.9rem}#cap.on{display:flex}#cap button{border:0;border-radius:99px;padding:.4rem .9rem;background:#fff;color:#111;font-weight:700;white-space:nowrap}
+@media(max-width:700px){#toast{bottom:5.5rem}}
+@media(max-width:520px){.win{height:760px}.cal{grid-template-columns:36px repeat(5,minmax(0,1fr));font-size:.66rem;gap:3px}.cal>button{padding:.2rem}.ob{padding:.9rem .8rem}}
+/* Hell */
+:root[data-theme=light]{--bg:#F1F3F9;--s1:#FFFFFF;--s2:#E9ECF5;--line:rgba(18,24,44,.12);--ink:#121624;--mu:#545C70;--a:#3463E8;--a2:#0B7089;--ok:#047857;--hbg:rgba(241,243,249,.82);--cell:rgba(18,24,44,.045);color-scheme:light}
+:root[data-theme=light] .grad{background-image:linear-gradient(100deg,#0B7089,#3463E8 60%,#7C3AED)}
+:root[data-theme=light] .win{box-shadow:0 30px 70px -45px rgba(18,24,44,.45)}
+:root[data-theme=light] .cust:not(.phone){border-color:rgba(18,24,44,.16)}
+.set{display:flex;gap:.45rem;align-items:center}
+.set button{height:36px;min-width:36px;padding:0 .6rem;border-radius:11px;border:1px solid var(--line);background:var(--s1);font-size:.82rem;font-weight:600}
+.set button:hover{border-color:var(--a2)}
+@media(max-width:420px){header .wide{gap:.5rem}.logo{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script>try{if(localStorage.getItem('kw-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script></head><body>
 <header><div class="wide"><a class="logo" href="#start">Klar<b>werk</b></a>
 <nav id="nav"><a href="#start">Start</a><a href="#demo">Live-Demo</a><a href="#leistungen">Webseiten &amp; Preise</a><a href="#it-hilfe">IT-Hilfe</a><a href="#ueber-mich">Über mich</a></nav>
+<div class="set"><button type="button" id="lang"></button><button type="button" id="theme"></button></div>
 <a class="btn s" href="#kontakt">Kontakt</a></div></header>
 <main>
 
@@ -132,24 +191,22 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--mu);fo
 </div>
 
 <div class="page" id="demo"><div class="wide">
-<div class="dhead"><div><span class="eye">Live-Demo mit Beispieldaten</span><h1>Probieren Sie es <span class="grad">selbst aus.</span></h1><p class="mu">Links bedient Ihr Kunde die Webseite. Ihre Ansicht zeigt sofort, was ankommt.</p></div>
-<button class="btn o s" id="reset" type="button">↺ Demo zurücksetzen</button></div>
+<div class="dhead"><div><span class="eye" id="dEye"></span><h1 id="dTitle"></h1><p class="mu" id="dSub"></p></div><div class="acts" id="acts"></div></div>
 <div class="tools">
-<label>Ihr Firmenname<input id="firm" maxlength="28" placeholder="Muster AG" autocomplete="off"></label>
-<div class="tl">Ihre Farbe<div class="sw" id="sw"></div></div>
-<div class="tl">Funktion<div class="seg" id="tabs"></div></div>
-<div class="tl">Ansicht<div class="seg" id="dev"></div></div></div>
-<div class="stage">
-<div class="col"><p class="who">Das sieht Ihr Kunde <i>Webseite</i></p>
+<div class="tl"><span id="lBr"></span><div class="seg" id="branch"></div></div>
+<label><span id="lFirm"></span><input id="firm" maxlength="28" autocomplete="off"></label>
+<div class="tl"><span id="lCol"></span><div class="sw" id="sw"></div></div>
+<div class="tl"><span id="lDev"></span><div class="seg" id="dev"></div></div>
+<div class="tl"><span id="lView"></span><div class="seg" id="view"></div></div></div>
+<div class="quest" id="quest"></div>
+<div class="stage" id="stage">
+<div class="col" id="colCust"><p class="who" id="wCust"></p>
 <div class="win cust" id="win"><div class="bar"><i></i><i></i><i></i><span id="url"></span></div>
-<div class="site"><span class="mark" id="mark">M</span><span id="fname">Muster AG</span></div><div class="body" id="app"></div></div></div>
-<div class="col"><p class="who">Das sehen Sie <i>Verwaltung</i></p>
-<div class="win own"><div class="dh"><span>Ihre Übersicht</span><span class="live">● Live</span></div>
-<div class="kpi"><div><small>Termine diese Woche</small><strong id="k1"></strong></div><div><small>Offene Rechnungen</small><strong id="k2"></strong></div><div><small>Erinnert</small><strong id="k3"></strong></div></div>
-<p class="sec">Wochenkalender</p><div class="cal" id="cal"></div>
-<p class="sec">Aktivität</p><ul id="feed"></ul></div></div></div>
-<div class="cta" style="margin:1.5rem 0 3rem"><div><h2>Gefällt Ihnen das?</h2><p class="mu">Sie wählen, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.</p></div><div class="btns"><a class="btn" href="#kontakt">Kostenlos anfragen</a></div></div>
-</div></div>
+<div class="site"><div class="brand"><span class="mark" id="mark"></span><span id="fname"></span></div><div class="snav" id="tabs"></div></div><div class="scroll" id="app"></div></div></div>
+<div class="col" id="colOwn"><p class="who" id="wOwn"></p>
+<div class="win own"><div class="ohead"><span id="oTitle"></span><span class="live">● Live</span></div><div class="onav" id="onav"></div><div class="scroll" id="own"></div></div></div></div>
+<div class="cta" style="margin:1rem 0 3rem"><div><h2 id="ctaH"></h2><p class="mu" id="ctaP"></p></div><div class="btns"><a class="btn" href="#kontakt" id="ctaB"></a></div></div>
+</div><div id="cap" role="status"><span id="capT"></span><button type="button" data-a="stop" id="capB"></button></div></div>
 
 <div class="page" id="leistungen">
 <section><div class="w"><span class="eye">Webseiten &amp; Preise</span><h2>Ihre Firma im Internet.</h2><p class="intro">Sie sieht auf Handy und Computer gut aus. Den Preis kennen Sie vorher.</p>
@@ -182,88 +239,200 @@ footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--mu);fo
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
+var lang='de',theme=document.documentElement.dataset.theme==='light'?'light':'dark';
+try{if(localStorage.getItem('kw-lang')==='en')lang='en'}catch(e){}
+function T(d,e){return lang==='en'?e:d}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 
 /* Unterseiten */
 var PAGES=['start','demo','leistungen','it-hilfe','ueber-mich','kontakt'];
-var TITLES={start:'Webseiten mit Terminplanung & IT-Hilfe in Zürich',demo:'Live-Demo','leistungen':'Webseiten & Preise','it-hilfe':'IT-Hilfe','ueber-mich':'Über mich',kontakt:'Kontakt'};
+var TITLES={start:['Webseiten mit Terminplanung & IT-Hilfe in Zürich','Websites with booking & IT support in Zurich'],demo:['Live-Demo','Live demo'],'leistungen':['Webseiten & Preise','Websites & prices'],'it-hilfe':['IT-Hilfe','IT support'],'ueber-mich':['Über mich','About me'],kontakt:['Kontakt','Contact']};
 function route(){var p=location.hash.slice(1);if(PAGES.indexOf(p)<0)p='start';
-PAGES.forEach(function(x){$(x).classList.toggle('on',x===p)});
+window.scrollTo(0,0);PAGES.forEach(function(x){$(x).classList.toggle('on',x===p)});
 document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.hash==='#'+p)});
-document.title='Klarwerk – '+TITLES[p];window.scrollTo(0,0)}
+title(p)}
+function title(p){document.title='Klarwerk – '+T(TITLES[p][0],TITLES[p][1])}
 addEventListener('hashchange',route);route();
-$('fm').onsubmit=function(e){e.preventDefault();location.href='mailto:saidiqemali1@gmail.com?subject='+encodeURIComponent('Anfrage: '+$('ft').value)+'&body='+encodeURIComponent('Guten Tag\n\n'+$('fx').value+'\n\nFreundliche Grüsse\n'+$('fn').value+'\nE-Mail: '+$('fe').value)};
+function current(){return PAGES.filter(function(x){return $(x).classList.contains('on')})[0]}
+$('fm').onsubmit=function(e){e.preventDefault();location.href='mailto:saidiqemali1@gmail.com?subject='+encodeURIComponent(T('Anfrage: ','Enquiry: ')+$('ft').value)+'&body='+encodeURIComponent(T('Guten Tag','Hello')+'\n\n'+$('fx').value+'\n\n'+T('Freundliche Grüsse','Kind regards')+'\n'+$('fn').value+'\n'+T('E-Mail: ','Email: ')+$('fe').value)};
 
 /* Demo */
-var SV=[['Beratung','30 Min.'],['Besichtigung','60 Min.'],['Service','45 Min.']],DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'],TIMES=['09:00','10:30','13:00','14:30','16:00'];
-var COLORS=['#4F7CFF','#0E9F6E','#E0562F','#8B5CF6','#D6336C'],TABS=[['book','Termin buchen'],['login','Kunden-Login'],['pay','Rechnungen']],DEVS=[['pc','Computer'],['phone','Handy']];
-var s,tab='book',dev='pc',color=COLORS[0],timer;
-function fresh(){s={step:1,sv:-1,day:-1,time:-1,name:'',logged:false,mail:-1,
-book:{'0-0':['M. Keller','Beratung'],'1-1':['S. Frei','Service'],'2-3':['L. Weber','Besichtigung'],'4-2':['R. Huber','Beratung']},
-inv:[['RE-1042',480,'seit 5 Tagen fällig',false],['RE-1043',120,'fällig in 3 Tagen',false],['RE-1044',950,'seit 12 Tagen fällig',false]],
-feed:[['📅','<b>Termin:</b> Di 10:30 · Service · S. Frei','vor 1 Std.'],['✉️','<b>Neue Anfrage</b> über das Kontaktformular','vor 2 Std.']]}}
-function firm(){return $('firm').value.trim()||'Muster AG'}
+var BR={
+craft:{n:['Handwerk','Trades'],firm:'Muster Elektro AG',ic:'⚡',c:0,h:['Strom, der einfach läuft.','Power that just works.'],p:['Installationen, Reparaturen und Kontrollen. Termin in einer Minute gebucht.','Installations, repairs and inspections. Book in under a minute.'],
+s:[['💬',['Beratung','Consultation'],30,80],['🏠',['Besichtigung','Site visit'],60,120],['🔧',['Reparatur','Repair'],45,150]]},
+hair:{n:['Coiffeur','Hair salon'],firm:'Salon Muster',ic:'✂️',c:4,h:['Ihr neuer Look wartet.','Your new look awaits.'],p:['Schnitt, Farbe und Styling. Wählen Sie online Ihre Wunschzeit.','Cut, colour and styling. Pick your time online.'],
+s:[['✂️',['Haarschnitt','Haircut'],45,65],['🎨',['Färben','Colouring'],90,140],['✨',['Styling','Styling'],30,45]]},
+office:{n:['Beratung','Consulting'],firm:'Muster Treuhand GmbH',ic:'📊',c:1,h:['Zahlen, die Klarheit schaffen.','Numbers that bring clarity.'],p:['Buchhaltung, Steuern und Beratung. Persönlich und planbar.','Accounting, tax and advice. Personal and predictable.'],
+s:[['🤝',['Erstgespräch','Intro meeting'],30,0],['🧾',['Steuererklärung','Tax return'],60,220],['📈',['Buchhaltung','Bookkeeping'],60,160]]},
+drive:{n:['Fahrschule','Driving school'],firm:'Fahrschule Muster',ic:'🚗',c:2,h:['Sicher zum Führerausweis.','Your road to a licence.'],p:['Fahrstunden online buchen, Termine und Rechnungen im Blick.','Book lessons online and keep track of dates and invoices.'],
+s:[['🚗',['Fahrstunde','Driving lesson'],50,95],['📘',['Theorie','Theory class'],90,40],['🏁',['Prüfungsfahrt','Test drive'],90,180]]}};
+var COLORS=['#4F7CFF','#0E9F6E','#E0562F','#8B5CF6','#D6336C'],TIMES=['08:30','10:00','11:30','13:30','15:00','16:30'],
+DL=[['Montag','Monday'],['Dienstag','Tuesday'],['Mittwoch','Wednesday'],['Donnerstag','Thursday'],['Freitag','Friday']],
+QS=[['book',['Termin buchen','Book a slot']],['chat',['Nachricht senden','Send a message']],['login',['Als Kunde anmelden','Sign in as client']],['paid',['Rechnung bezahlen','Pay an invoice']],['remind',['Erinnerung senden','Send a reminder']]];
+var br='craft',dev='pc',view='both',color=COLORS[0],s,gen=0,timer,tour=0;
+function L(x){return Array.isArray(x)?x[lang==='en'?1:0]:x}
+function B(){return BR[br]}
+function svc(i){return L(B().s[i][1])}
+function money(n){return 'CHF '+n.toLocaleString('de-CH')+'.00'}
+function day(i,long){var d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7)+i);return (long?L(DL[i]):L(DL[i]).slice(0,2))+(long?', ':' ')+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+function when(k){var p=k.split('-');return day(+p[0],true)+', '+TIMES[p[1]]+T(' Uhr','')}
+function firm(){return $('firm').value.trim()||B().firm}
 function slug(){return firm().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/\s+(ag|gmbh)$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ihre-firma'}
-function log(i,t){s.feed.unshift([i,t,'gerade eben']);s.feed=s.feed.slice(0,4)}
-function toast(t){var e=$('toast');e.innerHTML=t;e.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){e.classList.remove('on')},3200)}
-function opt(act,i,html,on,off){return '<button type="button" class="o'+(on?' on':'')+'" data-a="'+act+'" data-i="'+i+'"'+(off?' disabled':'')+'>'+html+'</button>'}
-function btn(act,label,off,cls,i){return '<button type="button" class="btn '+(cls||'cb')+'" data-a="'+act+'" data-i="'+(i||0)+'"'+(off?' disabled':'')+'>'+label+'</button>'}
+function fresh(){gen++;s={page:'home',own:'dash',step:1,sv:-1,day:-1,time:-1,name:'',logged:false,bill:-1,mail:-1,sel:null,flash:null,unread:1,draft:'',done:{},
+book:{'0-0':{n:'Marco Keller',s:0},'0-3':{n:'Nina Graf',s:2},'1-1':{n:'Sara Frei',s:2},'2-4':{n:'Luca Weber',s:1},'3-2':{n:'Elena Rossi',s:0},'4-3':{n:'Reto Huber',s:1}},
+block:{'4-5':true},
+inv:[{id:'RE-1042',n:'Anna Meier',a:480,d:-5},{id:'RE-1043',n:'Anna Meier',a:120,d:3},{id:'RE-1044',n:'Reto Huber',a:950,d:-12},{id:'RE-1041',n:'Sara Frei',a:640,d:0,paid:true}],
+msgs:[{me:false,t:['Guten Tag! Wie können wir helfen?','Hello! How can we help?']}],
+inbox:[{n:'Peter Baumann',t:['Haben Sie nächste Woche noch etwas frei?','Do you have anything free next week?']}],
+feed:[['📅',function(){return '<b>'+T('Termin gebucht:','Booked:')+'</b> Sara Frei · '+day(1)},1],['💶',function(){return '<b>'+T('Zahlung erhalten:','Payment received:')+'</b> RE-1041 · '+money(640)},3]]}}
+function log(i,f){s.feed.unshift([i,f,0]);s.feed=s.feed.slice(0,6)}
+function toast(i,h,t){var e=$('toast');e.innerHTML='<b>'+i+' '+h+'</b>'+(t?'<br>'+t:'');e.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){e.classList.remove('on')},3000)}
+function btn(a,label,i,cls,off){return '<button type="button" class="'+(cls||'btn cb')+'" data-a="'+a+'" data-i="'+(i===undefined?'':i)+'"'+(off?' disabled':'')+'>'+label+'</button>'}
+function status(r){return r.paid?'<span class="tag g">'+T('Bezahlt','Paid')+'</span>':r.d<0?'<span class="tag r">'+T((-r.d)+' Tage überfällig',(-r.d)+' days overdue')+'</span>':'<span class="tag">'+T('fällig in '+r.d+' Tagen','due in '+r.d+' days')+'</span>'}
+function initials(n){return esc(n.split(/\s+/).map(function(x){return x.charAt(0)}).join('').slice(0,2).toUpperCase())}
 
-function booking(){
-var h='<div class="steps">'+[1,2,3].map(function(n){return '<span class="'+(s.step>=n?'on':'')+'"></span>'}).join('')+'</div>';
-if(s.step===1)return h+'<h3>Was dürfen wir für Sie tun?</h3><p class="sub">Schritt 1 von 3 · Leistung wählen</p><div class="opts">'+SV.map(function(x,i){return opt('sv',i,'<b>'+x[0]+'</b><small>'+x[1]+'</small>',s.sv===i)}).join('')+'</div>';
-if(s.step===2)return h+'<h3>Wann passt es Ihnen?</h3><p class="sub">Schritt 2 von 3 · '+SV[s.sv][0]+'</p><span class="lbl">Tag</span><div class="days">'+DAYS.map(function(d,i){return opt('day',i,'<b>'+d.slice(0,2)+'</b>',s.day===i)}).join('')+'</div><span class="lbl">Freie Uhrzeiten</span><div class="times">'+(s.day<0?'<span class="sub">Bitte zuerst einen Tag wählen.</span>':TIMES.map(function(t,i){return opt('time',i,t,s.time===i,!!s.book[s.day+'-'+i])}).join(''))+'</div><div class="sum">'+btn('back','← Zurück',false,'lite')+btn('next','Weiter →',s.time<0)+'</div>';
-if(s.step===3)return h+'<h3>Fast geschafft.</h3><p class="sub">Schritt 3 von 3 · Ihre Angaben</p><span class="lbl">Ihr Name</span><input id="nm" maxlength="30" placeholder="z. B. Anna Meier" autocomplete="off" value="'+esc(s.name)+'"><div class="sum"><div><b>'+SV[s.sv][0]+'</b><br>'+DAYS[s.day]+', '+TIMES[s.time]+' Uhr</div></div><div class="sum">'+btn('back','← Zurück',false,'lite')+btn('confirm','Termin bestätigen',s.name.trim().length<2)+'</div>';
-return '<div class="done"><div class="tick">✓</div><h3>Termin bestätigt</h3><p class="sub">'+SV[s.sv][0]+' am '+DAYS[s.day]+', '+TIMES[s.time]+' Uhr.<br>Die Bestätigung kommt per E-Mail, am Vortag folgt eine Erinnerung.</p>'+btn('again','Neuen Termin buchen')+'</div>'}
+/* Kundenwebseite */
+function svcCards(){return '<div class="opts">'+B().s.map(function(x,i){return btn('sv',(s.page==='book'?'':'<span class="ic">'+x[0]+'</span>')+'<b>'+svc(i)+'</b><small>'+x[2]+T(' Min.',' min')+'</small><em>'+(x[3]?T('ab ','from ')+'CHF '+x[3]:T('gratis','free'))+'</em>',i,'pick'+(s.page==='book'&&s.sv===i?' on':''))}).join('')+'</div>'}
+var P={
+home:function(){return '<div class="hr"><span class="em">'+B().ic+'</span><span class="open">'+T('Online buchbar, rund um die Uhr','Book online, any time')+'</span><h3>'+L(B().h)+'</h3><p>'+L(B().p)+'</p>'+btn('page',T('Termin buchen →','Book appointment →'),'book','btn')+'</div><div class="body"><h3>'+T('Unsere Leistungen','Our services')+'</h3><p class="sub">'+T('Antippen und direkt buchen. Beispielpreise.','Tap to book. Sample prices.')+'</p>'+svcCards()+'<div class="box flex"><div><b>'+T('Fragen?','Questions?')+'</b><br><span class="sub">'+T('Schreiben Sie uns direkt.','Message us directly.')+'</span></div>'+btn('page',T('💬 Nachricht','💬 Message'),'chat','btn lite')+'</div></div>'},
+book:function(){var h='<div class="body"><div class="steps">'+[1,2,3].map(function(n){return '<span class="'+(s.step>=n?'on':'')+'"></span>'}).join('')+'</div>';
+if(s.step===1)return h+'<h3>'+T('Was dürfen wir für Sie tun?','How can we help you?')+'</h3><p class="sub">'+T('Schritt 1 von 3 · Leistung','Step 1 of 3 · Service')+'</p>'+svcCards()+'</div>';
+if(s.step===2)return h+'<h3>'+T('Wann passt es Ihnen?','When suits you?')+'</h3><p class="sub">'+T('Schritt 2 von 3 · ','Step 2 of 3 · ')+svc(s.sv)+'</p><span class="lbl">'+T('Tag','Day')+'</span><div class="days">'+DL.map(function(d,i){return btn('day','<b>'+day(i).replace(' ','</b><small>')+'</small>',i,'pick'+(s.day===i?' on':''))}).join('')+'</div><span class="lbl">'+T('Freie Uhrzeiten','Available times')+'</span><div class="times">'+(s.day<0?'<span class="sub">'+T('Bitte zuerst einen Tag wählen.','Please choose a day first.')+'</span>':TIMES.map(function(t,i){var k=s.day+'-'+i;return btn('time',t,i,'pick'+(s.time===i?' on':''),!!(s.book[k]||s.block[k]))}).join(''))+'</div><div class="flex sum">'+btn('back',T('← Zurück','← Back'),'','btn lite')+btn('next',T('Weiter →','Next →'),'','btn cb',s.time<0)+'</div></div>';
+if(s.step===3)return h+'<h3>'+T('Fast geschafft.','Almost done.')+'</h3><p class="sub">'+T('Schritt 3 von 3 · Ihre Angaben','Step 3 of 3 · Your details')+'</p><span class="lbl">'+T('Ihr Name','Your name')+'</span><input id="nm" maxlength="30" autocomplete="off" placeholder="'+T('z. B. Anna Meier','e.g. Anna Meier')+'" value="'+esc(s.name)+'"><div class="box flex"><div><b>'+svc(s.sv)+'</b><br><span class="sub">'+when(s.day+'-'+s.time)+'</span></div><b>'+(B().s[s.sv][3]?'CHF '+B().s[s.sv][3]:T('gratis','free'))+'</b></div><div class="flex sum">'+btn('back',T('← Zurück','← Back'),'','btn lite')+btn('confirm',T('Verbindlich buchen','Confirm booking'),'','btn cb',s.name.trim().length<2)+'</div></div>';
+return h+'<div class="done"><div class="tick">✓</div><h3>'+T('Termin bestätigt','Appointment confirmed')+'</h3><p class="sub">'+svc(s.sv)+'<br>'+when(s.day+'-'+s.time)+'</p><div class="sms"><small>'+T('📱 Automatische Erinnerung am Vortag','📱 Automatic reminder the day before')+'</small>'+T('Hallo ','Hi ')+esc(s.name.trim().split(' ')[0])+T(', morgen um '+TIMES[s.time]+' Uhr ist Ihr Termin bei ',', your appointment is tomorrow at '+TIMES[s.time]+' with ')+esc(firm())+'.</div>'+btn('again',T('Neuen Termin buchen','Book another'))+'</div></div>'},
+login:function(){if(!s.logged)return '<div class="body"><h3>'+T('Kunden-Login','Client login')+'</h3><p class="sub">'+T('Die Demo-Daten sind schon ausgefüllt.','Demo details are filled in.')+'</p><span class="lbl">'+T('E-Mail','Email')+'</span><input value="anna.meier@beispiel.ch" readonly><span class="lbl">'+T('Passwort','Password')+'</span><input type="password" value="demo1234" readonly><div class="btns">'+btn('login',T('Anmelden','Sign in'))+'</div></div>';
+var mine=Object.keys(s.book).filter(function(k){return s.book[k].mine}).sort();
+var h='<div class="body"><div class="flex"><div><h3>'+T('Hallo Anna 👋','Hi Anna 👋')+'</h3><p class="sub">'+T('Ihr persönlicher Bereich','Your personal area')+'</p></div>'+btn('logout',T('Abmelden','Sign out'),'','btn s lite')+'</div><span class="lbl">'+T('Meine Termine','My appointments')+'</span>';
+h+=mine.length?mine.map(function(k){var b=s.book[k];return '<div class="row"><div><b>'+svc(b.s)+'</b><small>'+when(k)+' · '+esc(b.n)+'</small></div>'+btn('cancel',T('Absagen','Cancel'),k,'btn s lite')+'</div>'}).join(''):'<div class="row">'+T('Noch kein Termin.','No appointment yet.')+btn('page',T('Jetzt buchen','Book now'),'book','btn s cb')+'</div>';
+h+='<span class="lbl">'+T('Meine Rechnungen','My invoices')+'</span>'+s.inv.map(function(r,i){if(r.n!=='Anna Meier')return '';return '<div class="row"><div><b>'+r.id+' · '+money(r.a)+'</b><small>'+status(r)+'</small></div>'+(r.paid?'':btn('bill',s.bill===i?T('Schliessen','Close'):T('Bezahlen','Pay'),i,'btn s cb'))+'</div>'+(s.bill===i&&!r.paid?'<div class="bill"><header><span>'+T('QR-Rechnung','QR-bill')+' '+r.id+'</span><span>'+money(r.a)+'</span></header><div class="in"><div class="qr">QR<br>'+T('Muster','Sample')+'</div><div style="flex:1 1 150px"><small class="sub">'+T('Zahlbar an','Payable to')+'</small><br><b>'+esc(firm())+'</b><p class="sub">'+T('Nur Demo, es fliesst kein Geld.','Demo only, no money moves.')+'</p>'+btn('payit',T('Zahlung simulieren','Simulate payment'),i,'btn s cb')+'</div></div></div>':'')}).join('');
+return h+'</div>'},
+chat:function(){return '<div class="body"><h3>'+T('Schreiben Sie uns','Message us')+'</h3><p class="sub">'+T('Formular oder WhatsApp-Stil, alles landet in Ihrer Verwaltung.','Everything lands in your admin area.')+'</p><div class="chat">'+s.msgs.map(function(m){return '<div class="msg '+(m.me?'me':'in')+'">'+esc(L(m.t))+'</div>'}).join('')+'</div><div class="quick">'+QUICK.map(function(q,i){return btn('quick',L(q),i,' ')}).join('')+'</div><div class="send"><input id="mi" maxlength="120" autocomplete="off" placeholder="'+T('Ihre Nachricht …','Your message …')+'" value="'+esc(s.draft)+'">'+btn('send',T('Senden','Send'),'','btn cb')+'</div></div>'}};
+var QUICK=[['Was kostet das?','What does it cost?'],['Haben Sie Samstag offen?','Are you open Saturday?'],['Bitte rufen Sie mich an.','Please call me back.']];
 
-function login(){
-if(!s.logged)return '<h3>Kunden-Login</h3><p class="sub">Die Demo-Daten sind schon ausgefüllt.</p><span class="lbl">E-Mail</span><input value="anna.meier@beispiel.ch" readonly><span class="lbl">Passwort</span><input type="password" value="demo1234" readonly><div class="btns">'+btn('login','Anmelden')+'</div>';
-var mine=Object.keys(s.book).filter(function(k){return s.book[k][2]}).sort();
-return '<h3>Willkommen zurück, Anna.</h3><p class="sub">Ihr persönlicher Bereich</p><span class="lbl">Ihre Termine</span>'+(mine.length?mine.map(function(k){var p=k.split('-');return '<div class="row"><div><b>'+s.book[k][1]+'</b><small>'+DAYS[p[0]]+', '+TIMES[p[1]]+' Uhr · '+esc(s.book[k][0])+'</small></div><span class="tag g">Bestätigt</span></div>'}).join(''):'<div class="row">Noch kein Termin gebucht.</div>')+'<span class="lbl">Ihre Rechnungen</span>'+s.inv.map(function(r){return '<div class="row"><div><b>'+r[0]+'</b><small>'+r[2]+'</small></div><b>CHF '+r[1]+'.00</b></div>'}).join('')+'<div class="btns">'+btn('go','Termin buchen',false,'cb','book')+btn('logout','Abmelden',false,'lite')+'</div>'}
+/* Verwaltung */
+function openSum(){return s.inv.reduce(function(a,r){return a+(r.paid?0:r.a)},0)}
+function paidSum(){return s.inv.reduce(function(a,r){return a+(r.paid?r.a:0)},0)}
+function item(av,title,sub,right){return '<div class="item"><span class="av">'+av+'</span><div><b>'+title+'</b><small>'+sub+'</small></div>'+(right||'')+'</div>'}
+var O={
+dash:function(){var keys=Object.keys(s.book).sort(),per=[0,0,0,0,0];keys.forEach(function(k){per[+k.split('-')[0]]++});
+return '<div class="kpi">'+[['cal',T('Termine nächste Woche','Appointments next week'),keys.length],['bills',T('Bezahlt','Paid'),'CHF '+paidSum().toLocaleString('de-CH')],['bills',T('Offen','Outstanding'),'CHF '+openSum().toLocaleString('de-CH')],['inbox',T('Neue Nachrichten','New messages'),s.unread]].map(function(k){return btn('own','<small>'+k[1]+'</small><strong>'+k[2]+'</strong>',k[0],' ')}).join('')+'</div><p class="sec">'+T('Auslastung nächste Woche','Bookings next week')+'</p><div class="chart">'+per.map(function(n,i){return '<div><b>'+n+'</b><i style="height:'+Math.min(100,n*24+4)*.8+'px"></i>'+day(i).split(' ')[0]+'</div>'}).join('')+'</div><p class="sec">'+T('Live-Aktivität','Live activity')+'</p><ul class="feed">'+s.feed.map(function(f){return '<li><span>'+f[0]+'</span><span>'+f[1]()+'</span><small>'+(f[2]?T('vor '+f[2]+' Std.',f[2]+' h ago'):T('gerade eben','just now'))+'</small></li>'}).join('')+'</ul>'},
+cal:function(){var h='<div class="cal"><span></span>'+DL.map(function(d,i){return '<span>'+day(i).replace(' ','<br>')+'</span>'}).join('');
+TIMES.forEach(function(t,j){h+='<span>'+t+'</span>';DL.forEach(function(d,i){var k=i+'-'+j,b=s.book[k],x=s.block[k];h+=btn('slot',b?'<b>'+esc(b.n)+'</b><small>'+svc(b.s)+'</small>':x?T('Gesperrt','Blocked'):'',k,(b?'b':x?'x':'')+(s.sel===k?' sel':'')+(s.flash===k?' new':''))})});h+='</div>';
+var k=s.sel,b=k&&s.book[k];
+if(b)h+='<div class="detail"><b>'+esc(b.n)+' · '+svc(b.s)+'</b><p class="mu">'+when(k)+'</p><div class="acts">'+btn('sms',b.sms?T('Erinnert ✓','Reminded ✓'):T('Erinnerung senden','Send reminder'),k,'mini p',b.sms)+btn('invoice',b.billed?T('Rechnung erstellt ✓','Invoice created ✓'):T('Rechnung erstellen','Create invoice'),k,'mini',b.billed||!B().s[b.s][3])+btn('cancel',T('Termin absagen','Cancel appointment'),k,'mini')+'</div></div>';
+else h+='<p class="mu" style="margin-top:1rem;font-size:.88rem">'+T('Termin antippen für Details. Freies Feld antippen, um es zu sperren oder freizugeben.','Tap a booking for details. Tap an empty slot to block or unblock it.')+'</p>';
+return h},
+clients:function(){var m={'Anna Meier':0};Object.keys(s.book).forEach(function(k){var n=s.book[k].n;m[n]=(m[n]||0)+1});s.inv.forEach(function(r){m[r.n]=m[r.n]||0});
+return '<p class="sec" style="margin-top:0">'+T('Kundenkartei','Client list')+'</p>'+Object.keys(m).map(function(n){var o=s.inv.reduce(function(a,r){return a+(r.n===n&&!r.paid?r.a:0)},0);return item(initials(n),esc(n),m[n]+T(' Termin(e)',' appointment(s)'),o?'<span class="tag">'+T('offen ','open ')+money(o)+'</span>':'<span class="tag g">'+T('alles bezahlt','all paid')+'</span>')}).join('')},
+bills:function(){var h='<div class="flex" style="margin-bottom:.8rem"><b>'+T('Offen: ','Outstanding: ')+money(openSum())+'</b>'+btn('all',T('Alle Überfälligen erinnern','Remind all overdue'),'','mini p',!s.inv.some(function(r){return !r.paid&&r.d<0&&!r.rem}))+'</div>'+s.inv.map(function(r,i){return item(r.paid?'✓':'CHF',r.id+' · '+money(r.a),esc(r.n),status(r)+(r.paid?'':btn('remind',r.rem?T('Erinnert ✓','Reminded ✓'):T('Erinnern','Remind'),i,'mini',r.rem)))}).join('');
+var r=s.inv[s.mail];if(r)h+='<div class="mail"><small>'+T('Vorschau · Betreff: Erinnerung zur Rechnung ','Preview · Subject: Reminder for invoice ')+r.id+'</small>'+T('Guten Tag ','Hello ')+esc(r.n)+'<br><br>'+T('Die Rechnung '+r.id+' über '+money(r.a)+' ist noch offen. Sie können sie bequem mit der QR-Rechnung bezahlen.','Invoice '+r.id+' for '+money(r.a)+' is still open. You can easily pay it with the Swiss QR-bill.')+'<br><br>'+T('Freundliche Grüsse','Kind regards')+'<br>'+esc(firm())+'</div>';
+return h},
+inbox:function(){return s.inbox.map(function(m,i){return item(initials(m.n),esc(m.n),esc(L(m.t)),m.re?'<span class="tag g">'+T('Beantwortet','Replied')+'</span>':btn('reply',T('Schnellantwort','Quick reply'),i,'mini p'))}).join('')+'<p class="mu" style="font-size:.88rem">'+T('Die Antwort erscheint links im Chat Ihres Kunden.','Replies to Anna show up in the customer chat on the website.')+'</p>'}};
 
-function pay(){
-var h='<h3>Offene Rechnungen</h3><p class="sub">Verwaltungsbereich Ihrer Webseite · ein Klick pro Erinnerung</p>'+s.inv.map(function(r,i){return '<div class="row"><div><b>'+r[0]+' · CHF '+r[1]+'.00</b><small>'+r[2]+'</small></div>'+(r[3]?'<span class="tag g">Erinnert ✓</span>':btn('remind','Erinnern',false,'cb s',i))+'</div>'}).join('')+'<div class="btns">'+btn('all','Alle erinnern',s.inv.every(function(r){return r[3]}))+'</div>';
-if(s.mail>-1){var r=s.inv[s.mail];h+='<div class="mail"><small>Vorschau der E-Mail · Betreff: Erinnerung zur Rechnung '+r[0]+'</small>Guten Tag<br><br>Die Rechnung '+r[0]+' über CHF '+r[1]+'.00 ist noch offen ('+r[2]+'). Sie können sie bequem mit der QR-Rechnung bezahlen.<br><br>Freundliche Grüsse<br>'+esc(firm())+'</div>'}
-return h}
+/* Zeichnen */
+function seg(id,list,cur,act){$(id).innerHTML=list.map(function(x){return btn(act,x[1],x[0],x[0]===cur?'on':' ')}).join('')}
+function put(id,key,html){var e=$(id),top=e.scrollTop;e.innerHTML=html;e.scrollTop=e.dataset.k===key?top:0;e.dataset.k=key}
+function chrome(){var f=firm();$('fname').textContent=f;$('mark').textContent=f.charAt(0).toUpperCase();$('firm').placeholder=B().firm;
+$('url').textContent='🔒 '+slug()+'.ch'+(s.page==='home'?'':'/'+{book:T('termin','booking'),login:'login',chat:T('kontakt','contact')}[s.page])}
+function draw(){
+var a=document.activeElement,fid=a&&(a.id==='nm'||a.id==='mi')?a.id:null,pos=fid?a.selectionStart:0;
+$('demo').style.setProperty('--c',color);
+var t={dEye:T('Interaktive Demo mit Beispieldaten','Interactive demo with sample data'),dSub:T('Links Ihre Kunden, rechts Sie. Alles reagiert sofort, es wird nichts verschickt.','Your customers on one side, you on the other. Everything reacts instantly, nothing is sent.'),lBr:T('Branche','Industry'),lFirm:T('Ihr Firmenname','Your company name'),lCol:T('Ihre Farbe','Your colour'),lDev:T('Gerät','Device'),lView:T('Ansicht','View'),oTitle:T('Ihre Verwaltung','Your admin area'),ctaH:T('Das möchten Sie auch?','Want this too?'),ctaP:T('Sie wählen, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.','You choose what you need. After a free consultation you get a fixed price.'),ctaB:T('Kostenlos anfragen','Free enquiry'),capB:T('Stoppen','Stop')};
+Object.keys(t).forEach(function(k){$(k).textContent=t[k]});
+$('dTitle').innerHTML=T('Ihre Firma, <span class="grad">live erleben.</span>','Your business, <span class="grad">live.</span>');
+$('wCust').innerHTML=T('Das sieht Ihr Kunde <i>Webseite</i>','What your customer sees <i>Website</i>');$('wOwn').innerHTML=T('Das sehen Sie <i>Verwaltung</i>','What you see <i>Admin</i>');
+$('acts').innerHTML=btn('tour',T('▶ Tour abspielen','▶ Play tour'),'','btn s')+btn('full',$('demo').classList.contains('full')?T('✕ Vollbild beenden','✕ Exit full screen'):T('⛶ Vollbild','⛶ Full screen'),'','btn s o')+btn('reset',T('↺ Zurücksetzen','↺ Reset'),'','btn s o');
+seg('branch',Object.keys(BR).map(function(k){return [k,BR[k].ic+' '+L(BR[k].n)]}),br,'branch');
+seg('dev',[['pc',T('Computer','Desktop')],['phone',T('Handy','Phone')]],dev,'dev');
+seg('view',[['both',T('Beide','Both')],['cust',T('Kunde','Customer')],['own','Admin']],view,'view');
+$('sw').innerHTML=COLORS.map(function(c,i){return '<button type="button" aria-label="'+T('Farbe ','Colour ')+(i+1)+'" class="'+(c===color?'on':'')+'" style="--k:'+c+'" data-a="color" data-i="'+i+'"></button>'}).join('');
+var n=Object.keys(s.done).length;
+$('quest').innerHTML='<b>'+(n===5?T('🎉 Alles entdeckt!','🎉 All explored!'):T('Ausprobieren ','Try it ')+n+'/5')+'</b>'+QS.map(function(q,i){return btn('quest','<i>'+(s.done[q[0]]?'✓':i+1)+'</i>'+L(q[1]),q[0],s.done[q[0]]?'done':' ')}).join('')+'<span class="meter"><span style="width:'+n*20+'%"></span></span>';
+$('stage').className='stage v-'+view;$('win').classList.toggle('phone',dev==='phone');
+seg('tabs',[['home',T('Start','Home')],['book',T('Termin','Book')],['login','Login'],['chat',T('Kontakt','Contact')]],s.page,'page');
+chrome();put('app',s.page+s.step,P[s.page]());
+$('onav').innerHTML=[['dash',T('Übersicht','Overview')],['cal',T('Kalender','Calendar')],['clients',T('Kunden','Clients')],['bills',T('Rechnungen','Invoices')],['inbox',T('Nachrichten','Messages')]].map(function(x){return btn('own',x[1]+(x[0]==='inbox'&&s.unread?'<span class="badge">'+s.unread+'</span>':''),x[0],x[0]===s.own?'on':' ')}).join('');
+put('own',s.own,'<div class="ob">'+O[s.own]()+'</div>');s.flash=null;
+if(s.page==='chat'&&s.msgs.length>1)$('app').scrollTop=$('app').scrollHeight;
+if(fid&&$(fid)){$(fid).focus({preventScroll:true});$(fid).setSelectionRange(pos,pos)}}
 
-function chrome(){var f=firm();$('fname').textContent=f;$('mark').textContent=f.charAt(0).toUpperCase();
-$('url').textContent='🔒 '+slug()+'.ch/'+{book:'termin',login:'login',pay:'rechnungen'}[tab]}
-function seg(id,list,cur,act){$(id).innerHTML=list.map(function(x){return '<button type="button" class="'+(x[0]===cur?'on':'')+'" data-a="'+act+'" data-i="'+x[0]+'">'+x[1]+'</button>'}).join('')}
-function owner(flash){
-var open=s.inv.reduce(function(a,r){return a+r[1]},0),n=s.inv.filter(function(r){return r[3]}).length;
-$('k1').textContent=Object.keys(s.book).length;$('k2').textContent='CHF '+open.toLocaleString('de-CH');$('k3').textContent=n+' / '+s.inv.length;
-var h='<span></span>'+DAYS.map(function(d){return '<span>'+d.slice(0,2)+'</span>'}).join('');
-TIMES.forEach(function(t,j){h+='<span>'+t+'</span>';DAYS.forEach(function(d,i){var k=i+'-'+j,b=s.book[k];h+=b?'<div class="b'+(k===flash?' new':'')+'" title="'+esc(b[0]+' · '+b[1])+'"><b>'+esc(b[0])+'</b><small>'+b[1]+'</small></div>':'<div></div>'})});
-$('cal').innerHTML=h;
-$('feed').innerHTML=s.feed.map(function(f){return '<li><span>'+f[0]+'</span><span>'+f[1]+'</span><small>'+f[2]+'</small></li>'}).join('')}
-function draw(flash){
-$('demo').style.setProperty('--c',color);chrome();seg('tabs',TABS,tab,'go');seg('dev',DEVS,dev,'dev');
-$('sw').innerHTML=COLORS.map(function(c,i){return '<button type="button" aria-label="Farbe '+(i+1)+'" class="'+(c===color?'on':'')+'" style="--k:'+c+'" data-a="color" data-i="'+i+'"></button>'}).join('');
-$('win').classList.toggle('phone',dev==='phone');
-$('app').innerHTML={book:booking,login:login,pay:pay}[tab]();owner(flash)}
-
-function remind(i){var r=s.inv[i];if(r[3])return;r[3]=true;s.mail=i;log('🔔','<b>Erinnerung gesendet:</b> '+r[0]+' · CHF '+r[1]+'.00')}
+/* Aktionen */
+function say(text){s.msgs.push({me:true,t:text});s.inbox.unshift({n:'Anna Meier',t:text,anna:true});s.unread++;s.done.chat=1;
+log('💬',function(){return '<b>'+T('Neue Nachricht:','New message:')+'</b> Anna Meier'});toast('💬',T('Neue Nachricht','New message'),esc(L(text)));
+var g=gen;setTimeout(function(){if(g!==gen)return;s.msgs.push({me:false,t:['Danke! Wir melden uns so rasch wie möglich.','Thanks! We will get back to you shortly.']});draw()},900)}
+function remind(i){var r=s.inv[i];if(r.paid||r.rem)return;r.rem=true;s.mail=i;s.done.remind=1;log('🔔',function(){return '<b>'+T('Erinnerung gesendet:','Reminder sent:')+'</b> '+r.id+' · '+money(r.a)})}
 var A={
-sv:function(i){s.sv=+i;s.step=2},
-day:function(i){s.day=+i;s.time=-1},
-time:function(i){s.time=+i},
-next:function(){s.step=3},
-back:function(){s.step--},
-confirm:function(){if(s.name.trim().length<2)return;var k=s.day+'-'+s.time,n=s.name.trim();s.book[k]=[n,SV[s.sv][0],true];s.step=4;
-log('📅','<b>Neuer Termin:</b> '+DAYS[s.day].slice(0,2)+' '+TIMES[s.time]+' · '+SV[s.sv][0]+' · '+esc(n));toast('<b>📅 Neuer Termin eingegangen</b><br>'+esc(n)+', '+DAYS[s.day]+' '+TIMES[s.time]+' Uhr');return k},
+page:function(i){s.page=i;if(i==='book'&&s.step===4)A.again()},
+sv:function(i){if(s.page!=='book'){A.again();s.page='book'}s.sv=+i;s.step=2},
+day:function(i){s.day=+i;s.time=-1},time:function(i){s.time=+i},next:function(){s.step=3},back:function(){s.step--},
 again:function(){s.step=1;s.sv=s.day=s.time=-1;s.name=''},
-login:function(){s.logged=true;log('🔐','<b>Kunden-Login:</b> Anna Meier hat sich angemeldet')},
-logout:function(){s.logged=false},
-remind:function(i){remind(+i);toast('<b>🔔 Erinnerung gesendet</b><br>'+s.inv[i][0])},
-all:function(){s.inv.forEach(function(r,i){remind(i)});toast('<b>🔔 Alle Erinnerungen gesendet</b>')},
-go:function(i){tab=i},
-dev:function(i){dev=i},
-color:function(i){color=COLORS[i]}};
-$('demo').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;var k=A[b.dataset.a](b.dataset.i);draw(k)});
-$('app').addEventListener('input',function(e){if(e.target.id!=='nm')return;s.name=e.target.value;$('app').querySelector('[data-a=confirm]').disabled=s.name.trim().length<2});
-$('app').addEventListener('keydown',function(e){if(e.target.id==='nm'&&e.key==='Enter'&&s.name.trim().length>1)draw(A.confirm())});
-$('firm').addEventListener('input',function(){chrome();if(tab==='pay')draw()});
-$('reset').onclick=function(){fresh();tab='book';dev='pc';color=COLORS[0];$('firm').value='';draw()};
-fresh();draw();
+confirm:function(){var n=s.name.trim(),k=s.day+'-'+s.time,v=s.sv;if(n.length<2||s.book[k])return;s.book[k]={n:n,s:v,mine:true};s.step=4;s.done.book=1;s.own='cal';s.sel=null;s.flash=k;
+log('📅',function(){return '<b>'+T('Neuer Termin:','New booking:')+'</b> '+esc(n)+' · '+svc(v)});toast('📅',T('Neuer Termin eingegangen','New booking received'),esc(n)+' · '+when(k))},
+login:function(){s.logged=true;s.done.login=1;log('🔐',function(){return '<b>'+T('Kunden-Login:','Client login:')+'</b> Anna Meier'})},
+logout:function(){s.logged=false;s.bill=-1},
+bill:function(i){s.bill=s.bill===+i?-1:+i},
+payit:function(i){var r=s.inv[i];r.paid=true;s.bill=-1;s.done.paid=1;s.own='bills';if(s.mail===+i)s.mail=-1;log('💶',function(){return '<b>'+T('Zahlung erhalten:','Payment received:')+'</b> '+r.id+' · '+money(r.a)});toast('💶',T('Zahlung erhalten','Payment received'),r.id+' · '+money(r.a))},
+quick:function(i){say(QUICK[i])},
+send:function(){var t=s.draft.trim();if(!t)return;s.draft='';say(t)},
+own:function(i){s.own=i;if(i==='inbox')s.unread=0},
+slot:function(k){if(s.book[k])s.sel=s.sel===k?null:k;else{s.sel=null;if(s.block[k])delete s.block[k];else{s.block[k]=true;if(s.day+'-'+s.time===k&&s.step<4){s.time=-1;if(s.step===3)s.step=2}}}},
+sms:function(k){var b=s.book[k];b.sms=true;s.done.remind=1;log('📱',function(){return '<b>'+T('Termin-Erinnerung:','Appointment reminder:')+'</b> '+esc(b.n)});toast('📱',T('Erinnerung gesendet','Reminder sent'),esc(b.n)+' · '+when(k))},
+invoice:function(k){var b=s.book[k];b.billed=true;var r={id:'RE-'+(1041+s.inv.length),n:b.mine?'Anna Meier':b.n,a:B().s[b.s][3],d:30};s.inv.unshift(r);s.mail=-1;if(s.bill>-1)s.bill++;log('🧾',function(){return '<b>'+T('Rechnung erstellt:','Invoice created:')+'</b> '+r.id+' · '+money(r.a)});toast('🧾',T('QR-Rechnung erstellt','QR-bill created'),r.id+' · '+money(r.a))},
+cancel:function(k){var b=s.book[k];if(!b)return;delete s.book[k];s.sel=null;if(s.step===4&&s.day+'-'+s.time===k)A.again();log('✖️',function(){return '<b>'+T('Abgesagt:','Cancelled:')+'</b> '+esc(b.n)+' · '+day(+k.split('-')[0])});toast('✖️',T('Termin abgesagt','Appointment cancelled'),T('Der Platz ist wieder frei.','The slot is free again.'))},
+remind:function(i){remind(+i);toast('🔔',T('Erinnerung gesendet','Reminder sent'),s.inv[i].id)},
+all:function(){s.inv.forEach(function(r,i){if(r.d<0)remind(i)});toast('🔔',T('Alle Überfälligen erinnert','All overdue reminded'))},
+reply:function(i){var m=s.inbox[i];m.re=true;var t=['Gerne! Wir rufen Sie heute noch an.','Sure! We will call you today.'];if(m.anna){s.msgs.push({me:false,t:t});s.page='chat'}toast('↩️',T('Antwort gesendet','Reply sent'),esc(m.n))},
+quest:function(q){if(view!=='both')view='both';var g={book:['page','book','cal'],chat:['page','chat','inbox'],login:['page','login','dash'],paid:['page','login','bills'],remind:['own','bills']}[q];if(q==='remind'){A.own('bills')}else{if(q==='paid'&&!s.logged)A.login();A.page(g[1]);A.own(g[2])}
+setTimeout(function(){$(q==='remind'?'colOwn':'colCust').scrollIntoView({behavior:'smooth',block:'nearest'})},30)},
+branch:function(i){br=i;color=COLORS[B().c];fresh()},
+dev:function(i){dev=i},view:function(i){view=i},color:function(i){color=COLORS[i]},
+full:function(){$('demo').classList.toggle('full');$('demo').scrollTop=0},
+reset:function(){br='craft';dev='pc';view='both';color=COLORS[0];$('firm').value='';fresh()},
+tour:function(){startTour()},stop:function(){}};
+
+/* Automatische Tour */
+function stopTour(){tour++;$('cap').classList.remove('on')}
+function startTour(){stopTour();var me=tour,keep=s.done;fresh();view='both';var i=0;
+function free(){for(var d=2;d<5;d++)for(var t=0;t<6;t++)if(!s.book[d+'-'+t]&&!s.block[d+'-'+t])return[d,t]}
+var f;
+var S=[
+[['Ihr Kunde besucht Ihre Webseite.','Your customer visits your website.'],function(){}],
+[['Er wählt eine Leistung …','They choose a service …'],function(){A.sv(0)}],
+[['… einen freien Tag und die Uhrzeit.','… a free day and time.'],function(){f=free();A.day(f[0]);A.time(f[1])}],
+[['Noch den Namen eingeben.','Then enter a name.'],function(){A.next();s.name='Anna Meier'}],
+[['Gebucht! Der Termin steht sofort in Ihrem Kalender.','Booked! It appears in your calendar instantly.'],function(){A.confirm()}],
+[['Aus dem Termin wird mit einem Klick eine QR-Rechnung.','One click turns it into a QR-bill.'],function(){var k=f[0]+'-'+f[1];s.sel=k;A.invoice(k)}],
+[['Ihre Kundin meldet sich in ihrem Bereich an.','Your client signs in to her area.'],function(){A.login();A.page('login');A.own('bills');A.bill(0)}],
+[['Sie bezahlt, Sie sehen es sofort.','She pays, you see it right away.'],function(){A.payit(0)}],
+[['Offene Rechnungen? Ein Klick erinnert alle.','Open invoices? One click reminds everyone.'],function(){A.all()}],
+[['Fragen kommen direkt bei Ihnen an.','Questions arrive straight in your inbox.'],function(){A.page('chat');say(QUICK[0]);A.own('inbox')}],
+[['Fertig. Jetzt sind Sie dran!','Done. Now it is your turn!'],function(){A.own('dash')}]];
+function next(){if(me!==tour)return;if(i>=S.length){stopTour();return}S[i][1]();$('capT').textContent=(i+1)+'/'+S.length+' · '+L(S[i][0]);$('cap').classList.add('on');draw();i++;setTimeout(next,2600)}
+$('stage').scrollIntoView({behavior:'smooth',block:'start'});next()}
+
+$('demo').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;var a=b.dataset.a;
+if(a==='tour'){startTour();return}
+var running=$('cap').classList.contains('on');if(running)stopTour();
+A[a](b.dataset.i);draw()});
+$('demo').addEventListener('input',function(e){var id=e.target.id;
+if(id==='nm'){s.name=e.target.value;$('app').querySelector('[data-a=confirm]').disabled=s.name.trim().length<2}
+if(id==='mi')s.draft=e.target.value;
+if(id==='firm'){chrome()}});
+$('firm').addEventListener('change',function(){draw()});
+$('demo').addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(e.target.id==='nm'){A.confirm();draw()}if(e.target.id==='mi'){A.send();draw()}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&$('demo').classList.contains('full')){$('demo').classList.remove('full');draw()}});
+addEventListener('hashchange',function(){stopTour();$('demo').classList.remove('full')});
+
+/* Sprache und Hell/Dunkel */
+var EN={"Start": "Home", "Live-Demo": "Live demo", "Webseiten & Preise": "Websites & prices", "IT-Hilfe": "IT support", "Über mich": "About me", "Kontakt": "Contact", "Persönlich aus Zürich · Beratung kostenlos": "Personal service from Zurich · Free consultation", "Webseiten, die": "Websites that", "für Sie arbeiten.": "work for you.", "Mit Terminplanung, Kunden-Login und Zahlungserinnerungen. Einfach erklärt und zum Festpreis.": "With booking, client login and payment reminders. Explained simply, at a fixed price.", "▶ Live-Demo ausprobieren": "▶ Try the live demo", "Kostenlos anfragen": "Free enquiry", "Ab 500 CHF": "From CHF 500", "Webseite zum Festpreis": "Website at a fixed price", "Gratis": "Free", "Beratung und Ideen": "Consultation and ideas", "60 CHF/Std": "CHF 60/hr", "IT-Hilfe ohne Vertrag": "IT support without a contract", "Kennen Sie das?": "Sound familiar?", "Was Ihnen im Alltag Zeit kostet.": "What costs you time every day.", "Viele kleine Dinge lassen sich automatisch erledigen.": "Many small tasks can be handled automatically.", "Die Webseite wirkt veraltet.": "Your website looks outdated.", "Langsam, unübersichtlich, am Handy kaum lesbar. Neue Kunden ziehen daraus falsche Schlüsse über Ihre Arbeit.": "Slow, cluttered, hard to read on a phone. New customers get the wrong idea about your work.", "Für jeden Termin ein Anruf.": "A phone call for every appointment.", "Das Hin und Her am Telefon kostet Zeit, die Ihnen für die eigentliche Arbeit fehlt.": "Going back and forth on the phone takes time away from your actual work.", "Rechnungen bleiben offen.": "Invoices stay unpaid.", "Zahlungserinnerungen von Hand zu schreiben ist mühsam, und man vergisst es schnell.": "Writing payment reminders by hand is tedious and easy to forget.", "Sehen Sie, wie es funktioniert.": "See how it works.", "Buchen Sie selbst einen Termin und schauen Sie, was bei Ihnen ankommt.": "Book an appointment yourself and see what arrives on your side.", "Zur Live-Demo →": "Go to the live demo →", "Live-Demo mit Beispieldaten": "Live demo with sample data", "Probieren Sie es": "Try it", "selbst aus.": "yourself.", "Links bedient Ihr Kunde die Webseite. Ihre Ansicht zeigt sofort, was ankommt.": "Your customer uses the website. Your view instantly shows what comes in.", "↺ Demo zurücksetzen": "↺ Reset demo", "Ihr Firmenname": "Your company name", "Ihre Farbe": "Your colour", "Funktion": "Feature", "Ansicht": "View", "Das sieht Ihr Kunde": "What your customer sees", "Webseite": "Website", "Das sehen Sie": "What you see", "Verwaltung": "Admin", "Ihre Übersicht": "Your overview", "● Live": "● Live", "Termine diese Woche": "Appointments this week", "Offene Rechnungen": "Open invoices", "Erinnert": "Reminded", "Wochenkalender": "Weekly calendar", "Aktivität": "Activity", "Gefällt Ihnen das?": "Like what you see?", "Sie wählen, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.": "You choose what you need. After a free consultation you get a fixed price.", "Ihre Firma im Internet.": "Your business online.", "Sie sieht auf Handy und Computer gut aus. Den Preis kennen Sie vorher.": "It looks good on phones and computers. You know the price upfront.", "Für Selbstständige.": "For the self-employed.", "Bis 3 Seiten": "Up to 3 pages", "Ihr Logo und Ihre Farben": "Your logo and colours", "Kontaktformular": "Contact form", "Impressum und Datenschutz": "Legal notice and privacy policy", "Anfragen": "Enquire", "Business · beliebt": "Business · popular", "Für kleine Firmen.": "For small businesses.", "Alles aus Start": "Everything in Start", "Bis 6 Seiten": "Up to 6 pages", "Bildergalerie": "Image gallery", "Eintrag bei Google": "Google listing", "1 Monat Betreuung": "1 month of support", "Für Firmen, die mehr wollen.": "For businesses that want more.", "Alles aus Business": "Everything in Business", "Bis 12 Seiten": "Up to 12 pages", "Eigenes Design": "Custom design", "Mehrere Sprachen": "Multiple languages", "3 Monate Betreuung": "3 months of support", "Danach auf Wunsch: Webseiten-Pflege für 29 CHF pro Monat (kleine Änderungen, Updates, Sicherung).": "Optional afterwards: website care for CHF 29 per month (small changes, updates, backups).", "Mehr als nur eine Webseite.": "More than just a website.", "Ihre Kunden erledigen vieles selbst. Sie wählen, was Sie brauchen.": "Your customers do a lot themselves. You choose what you need.", "📅 Terminplanung": "📅 Booking", "Kunden wählen online einen freien Termin. Sie sehen alles in einem Kalender.": "Customers pick a free slot online. You see everything in one calendar.", "🔐 Kunden-Login": "🔐 Client login", "Kunden legen ein Konto an und sehen ihre Termine und Angaben.": "Customers create an account and see their appointments and details.", "🔔 Zahlungserinnerungen": "🔔 Payment reminders", "Sie sehen offene Rechnungen und erinnern Kunden mit einem Klick.": "You see open invoices and remind customers with one click.", "🧾 QR-Rechnung": "🧾 QR-bill", "Rechnungen im Schweizer Standard, bezahlbar mit der Banking-App.": "Invoices to the Swiss standard, payable with a banking app.", "⏰ Termin-Erinnerungen": "⏰ Appointment reminders", "Kunden werden automatisch erinnert. So wird weniger vergessen.": "Customers are reminded automatically, so less gets forgotten.", "💬 Kontakt und WhatsApp": "💬 Contact and WhatsApp", "Kunden schreiben Ihnen direkt, per Formular oder WhatsApp.": "Customers write to you directly, by form or WhatsApp.", "Was kostet das?": "What does it cost?", "Das hängt davon ab, was Sie brauchen. Nach einem kostenlosen Gespräch bekommen Sie einen Festpreis.": "That depends on what you need. After a free consultation you get a fixed price.", "So läuft es ab": "How it works", "In vier Schritten online.": "Online in four steps.", "01 · Gratis": "01 · Free", "Gespräch": "Talk", "Kurz am Telefon oder bei Ihnen vor Ort. Wir klären, was Sie brauchen.": "A short call or a visit. We work out what you need.", "02 · Gratis": "02 · Free", "Ideen": "Ideas", "Ich zeige Ihnen meine Vorschläge, bevor Sie sich entscheiden.": "I show you my suggestions before you decide.", "03 · Festpreis": "03 · Fixed price", "Umsetzung": "Build", "Sie bekommen ein verbindliches Angebot. Bei grösseren Projekten gerne in zwei Raten.": "You get a binding quote. Larger projects can be paid in two instalments.", "04 · Fertig": "04 · Done", "Online": "Launch", "Ihre Webseite geht online. Sie erhalten alle Zugänge und eine kurze Anleitung.": "Your website goes live. You receive all logins and a short guide.", "Wenn etwas nicht geht.": "When something isn't working.", "Computer langsam, E-Mail kaputt, Drucker streikt? Ich finde den Fehler und erkläre Ihnen danach in einfachen Worten, was los war.": "Slow computer, broken email, stubborn printer? I find the fault and then explain in plain words what happened.", "Einzelhilfe": "One-off help", "CHF pro Stunde": "CHF per hour", "Computer, Handy, E-Mail, Drucker, WLAN": "Computer, phone, email, printer, Wi-Fi", "Per Telefon, Fernzugriff oder bei Ihnen": "By phone, remote access or on site", "Neue Geräte einrichten": "Setting up new devices", "Ohne Vertrag, Sie zahlen nur den Aufwand": "No contract, you only pay for time spent", "Erste Einschätzung am Telefon gratis": "First assessment by phone is free", "Hilfe anfragen": "Request help", "Ich bin Saidi.": "I'm Saidi.", "Ich bin 21 und gelernter Applikationsentwickler. Danach habe ich als System Engineer Firmen-Systeme betreut. Heute baue ich Webseiten und löse IT-Probleme. Ich erkläre alles so, dass man es versteht.": "I'm 21 and a trained application developer. I then looked after company systems as a system engineer. Today I build websites and solve IT problems. I explain everything so that it makes sense.", "Was kostet ein Gespräch?": "What does a consultation cost?", "Nichts. Beratung und Ideen-Präsentation sind kostenlos. Sie zahlen erst, wenn Sie sich entscheiden.": "Nothing. Consultation and presentation of ideas are free. You only pay once you decide to go ahead.", "Wie lange dauert eine Webseite?": "How long does a website take?", "Kleine Seiten sind oft in wenigen Wochen online. Den Zeitplan bekommen Sie im Angebot.": "Small sites are often online within a few weeks. The timeline is included in your quote.", "Ich habe keine Texte und Bilder.": "I don't have any text or images.", "Kein Problem. Wir besprechen zusammen, was auf Ihre Seite soll, und ich helfe bei den Texten.": "No problem. We discuss together what should go on your site, and I help with the text.", "Was, wenn Sie einmal ausfallen?": "What if you're ever unavailable?", "Ihre Webseite gehört Ihnen. Sie bekommen alle Zugänge und eine kurze Anleitung.": "Your website belongs to you. You get all logins and a short guide.", "Auch ausserhalb von Zürich?": "Outside Zurich too?", "Ja. Beratung und Webseiten gehen per Telefon und Video in der ganzen Schweiz.": "Yes. Consultation and websites work by phone and video all over Switzerland.", "Sie entscheiden zuletzt.": "You have the final say.", "Gespräch und Ideen gratis": "Free consultation and ideas", "Sie sehen, was ich vorschlage, bevor Sie etwas bezahlen.": "You see what I suggest before you pay anything.", "Festpreis vorab": "Fixed price upfront", "Keine Überraschungen. Der Preis ändert sich nur, wenn Sie den Umfang ändern.": "No surprises. The price only changes if you change the scope.", "Alles gehört Ihnen": "It all belongs to you", "Zugänge und Inhalte gehören Ihnen. Jede andere Fachperson kann jederzeit übernehmen.": "Logins and content are yours. Any other professional can take over at any time.", "Schreiben Sie mir.": "Get in touch.", "Unverbindlich und kostenlos.": "Free and without obligation.", "Worum geht es? *": "What is it about? *", "Neue Webseite": "New website", "Termin-System oder Kunden-Login": "Booking system or client login", "Etwas anderes": "Something else", "Name *": "Name *", "E-Mail *": "Email *", "Nachricht *": "Message *", "Anfrage senden": "Send enquiry", "Direkt erreichen": "Reach me directly", "Anrufen": "Call", "Nachricht schreiben": "Send a message", "E-Mail": "Email", "Ich antworte persönlich und meist am gleichen Tag. Beratung per Telefon ist kostenlos.": "I reply personally, usually the same day. Phone consultation is free.", "© 2026 Klarwerk, Inhaber Saidi Qemali, Zürich": "© 2026 Klarwerk, owner Saidi Qemali, Zurich", "Webseiten, Terminplanung und IT-Hilfe": "Websites, booking and IT support"};
+var nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while((n=w.nextNode())){var p=n.parentNode;if(p.closest('script,#demo,.set'))continue;var k=n.nodeValue.trim();if(EN[k]!==undefined)nodes.push([n,n.nodeValue,n.nodeValue.replace(k,function(){return EN[k]})])}
+function labels(){$('lang').textContent=T('EN','DE');$('lang').setAttribute('aria-label',T('Switch to English','Auf Deutsch wechseln'));
+$('theme').textContent=theme==='dark'?'☀️':'🌙';var l=theme==='dark'?T('Helles Design','Light mode'):T('Dunkles Design','Dark mode');$('theme').setAttribute('aria-label',l);$('theme').title=l}
+function apply(){document.documentElement.lang=lang;nodes.forEach(function(x){x[0].nodeValue=lang==='en'?x[2]:x[1]});stopTour();$('toast').classList.remove('on');labels();title(current());draw()}
+$('lang').onclick=function(){lang=lang==='de'?'en':'de';save('kw-lang',lang);apply()};
+$('theme').onclick=function(){theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;save('kw-theme',theme);labels()};
+fresh();apply();
 })();
 </script></body></html>
